@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.2.0 — armas do Cataclysm
+
+- 17 habilidades novas, uma temática para cada arma do L_Ender's Cataclysm (com ícone próprio):
+  - **Incinerador**: Erupção Ardente (explosão de fogo ao redor que lança e queima).
+  - **Imolador**: Sopro do Imolador (cone de fogo à frente).
+  - **Aniquilador**: Impacto Aniquilador (golpe no chão, dano alto e lentidão).
+  - **Forja Infernal** e **Brontes**: Terremoto (joga os inimigos para o alto e queima).
+  - **Forja do Vazio**: Colapso do Vazio (vórtice que puxa e fere).
+  - **Manopla da Guarda**: Soco Sísmico (avanço com soco de dano dobrado).
+  - **Manopla do Baluarte**: Postura Inabalável (Resistência II e Absorção II).
+  - **Manopla do Redemoinho**: Redemoinho (giro contínuo que puxa e corta).
+  - **Retalhador**: Retalhar (5 cortes rápidos).
+  - **Rasgador de Almas**: Ceifa de Almas (golpe largo com Murchar).
+  - **Garras da Maré**: Maré Cortante (avanço com 3 golpes).
+  - **Khopesh**: Corte do Deserto (avanço com corte largo).
+  - **Athame**: Passo Sombrio (teleporta para trás do alvo, golpeia e enfraquece).
+  - **Lança Ancestral**: Investida Ancestral (estocada longa).
+  - **Lança e Bardiche de Coral**: Onda de Coral (varredura que empurra e deixa lento).
+  - **Astrape e Ceraunus**: Descarga Relâmpago (eletricidade ao redor, lentidão forte e brilho).
+  - **Arco Amaldiçoado**: Flecha Amaldiçoada (aplica Murchar) e Salto Evasivo.
+- Nenhuma delas usa o botão direito das armas que já têm poder próprio: ficam nas teclas Spell Hotbar e não colocam a arma em recarga.
+- Khopesh e Athame não recebem a Investida das espadas comuns, só a habilidade delas.
+- O arquivo `atribuicoes.json` é atualizado sozinho quando o mod traz regras padrão novas (o antigo fica salvo como `atribuicoes.json.bak`).
+
 ## 0.1.0 — primeira versão (teste)
 
 - Mod criado: **Habilidades Fragmentadas** (Minecraft 1.21.1, NeoForge), feito sobre o Spell Engine.

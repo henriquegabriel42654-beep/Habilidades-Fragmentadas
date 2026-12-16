@@ -57,6 +57,8 @@ public final class AtribuidorDeHabilidades {
     // ---- Formato do arquivo de configuracao ----
     public static class Configuracao {
         public boolean ativado = true;
+        /** Versao das regras padrao. Quando o mod traz uma maior, o arquivo e atualizado. */
+        public int versao_padrao = 0;
         public List<Regra> regras = new ArrayList<>();
     }
 
@@ -215,12 +217,32 @@ public final class AtribuidorDeHabilidades {
     private static Configuracao lerConfiguracao() {
         Path pasta = FMLPaths.CONFIGDIR.get().resolve(HabilidadesFragmentadas.MODID);
         Path arquivo = pasta.resolve("atribuicoes.json");
+        String caminhoPadrao = "/" + HabilidadesFragmentadas.MODID + "/atribuicoes_padrao.json";
         try {
+            Files.createDirectories(pasta);
             if (!Files.exists(arquivo)) {
-                Files.createDirectories(pasta);
-                try (InputStream padrao = AtribuidorDeHabilidades.class.getResourceAsStream(
-                        "/" + HabilidadesFragmentadas.MODID + "/atribuicoes_padrao.json")) {
+                try (InputStream padrao = AtribuidorDeHabilidades.class.getResourceAsStream(caminhoPadrao)) {
                     if (padrao != null) Files.copy(padrao, arquivo);
+                }
+            } else {
+                // Se o mod trouxe regras padrao mais novas, troca o arquivo e guarda o antigo como .bak
+                Configuracao atual;
+                try (Reader leitor = new InputStreamReader(Files.newInputStream(arquivo), StandardCharsets.UTF_8)) {
+                    atual = GSON.fromJson(leitor, Configuracao.class);
+                } catch (Exception e) {
+                    atual = null;
+                }
+                Configuracao nova = null;
+                try (InputStream padrao = AtribuidorDeHabilidades.class.getResourceAsStream(caminhoPadrao)) {
+                    if (padrao != null) nova = GSON.fromJson(new InputStreamReader(padrao, StandardCharsets.UTF_8), Configuracao.class);
+                }
+                int versaoAtual = atual == null ? 0 : atual.versao_padrao;
+                if (nova != null && nova.versao_padrao > versaoAtual) {
+                    Files.copy(arquivo, pasta.resolve("atribuicoes.json.bak"), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+                    try (InputStream padrao = AtribuidorDeHabilidades.class.getResourceAsStream(caminhoPadrao)) {
+                        if (padrao != null) Files.copy(padrao, arquivo, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+                    }
+                    HabilidadesFragmentadas.LOGGER.info("[Habilidades Fragmentadas] Regras padrao atualizadas (copia antiga em atribuicoes.json.bak).");
                 }
             }
             try (Reader leitor = new InputStreamReader(Files.newInputStream(arquivo), StandardCharsets.UTF_8)) {

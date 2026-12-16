@@ -1,0 +1,73 @@
+{
+  "school": "spell_power:physical_ranged",
+  "range": 0.0,
+  "tier": 2,
+  "learn": {},
+  "active": {
+    "cast": {
+      "duration": 0.7,
+      "animation": {
+        "id": "spell_engine:archery_pull"
+      },
+      "animates_ranged_weapon": true
+    }
+  },
+  "release": {
+    "animation": {
+      "id": "spell_engine:archery_release"
+    },
+    "sound": {
+      "id": "spell_engine:generic_soul_release"
+    }
+  },
+  "target": {
+    "type": "AIM",
+    "aim": {}
+  },
+  "deliver": {
+    "type": "SHOOT_ARROW",
+    "shoot_arrow": {
+      "launch_properties": {
+        "velocity": 3.5
+      }
+    }
+  },
+  "impacts": [
+    {
+      "action": {
+        "type": "STATUS_EFFECT",
+        "status_effect": {
+          "effect_id": "minecraft:wither",
+          "duration": 6,
+          "amplifier": 1
+        }
+      }
+    }
+  ],
+  "arrow_perks": {
+    "damage_multiplier": 1.3,
+    "bypass_iframes": true,
+    "travel_particles": [
+      {
+        "id": "soul",
+        "appearance": {},
+        "batch": {
+          "count": 1.0,
+          "shape": "CIRCLE",
+          "anchor": "ENTITY",
+          "max_speed": 0.05
+        }
+      }
+    ]
+  },
+  "cost": {
+    "cooldown": {
+      "duration": 10.0,
+      "hosting_item": false
+    },
+    "item": {
+      "id": "arrow",
+      "consume": false
+    }
+  }
+}

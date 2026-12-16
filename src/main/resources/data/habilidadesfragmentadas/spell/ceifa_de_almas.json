@@ -1,0 +1,81 @@
+{
+  "school": "spell_power:physical_melee",
+  "range": 4.5,
+  "tier": 2,
+  "learn": {},
+  "active": {
+    "cast": {
+      "duration": 0.4,
+      "animation": {
+        "id": "spell_engine:weapon_cleave"
+      }
+    }
+  },
+  "release": {
+    "visuals": {
+      "particles": [
+        {
+          "id": "soul",
+          "appearance": {},
+          "batch": {
+            "count": 25.0,
+            "shape": "CIRCLE",
+            "anchor": "ENTITY",
+            "min_speed": 0.3,
+            "max_speed": 0.5,
+            "vertical_origin": 1.0
+          }
+        },
+        {
+          "id": "sculk_soul",
+          "appearance": {},
+          "batch": {
+            "count": 10.0,
+            "shape": "SPHERE",
+            "anchor": "ENTITY",
+            "min_speed": 0.1,
+            "max_speed": 0.4
+          }
+        }
+      ]
+    },
+    "sound": {
+      "id": "spell_engine:generic_soul_release"
+    }
+  },
+  "target": {
+    "type": "AREA",
+    "area": {
+      "vertical_range_multiplier": 0.5,
+      "angle_degrees": 140.0
+    }
+  },
+  "impacts": [
+    {
+      "action": {
+        "type": "DAMAGE",
+        "damage": {
+          "spell_power_coefficient": 1.4,
+          "knockback": 0.5
+        }
+      }
+    },
+    {
+      "action": {
+        "type": "STATUS_EFFECT",
+        "status_effect": {
+          "effect_id": "minecraft:wither",
+          "duration": 5,
+          "amplifier": 1
+        }
+      }
+    }
+  ],
+  "cost": {
+    "exhaust": 0.3,
+    "cooldown": {
+      "duration": 12,
+      "hosting_item": false
+    }
+  }
+}

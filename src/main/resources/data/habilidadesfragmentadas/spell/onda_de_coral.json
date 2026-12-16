@@ -1,0 +1,82 @@
+{
+  "school": "spell_power:physical_melee",
+  "range": 5.0,
+  "tier": 2,
+  "learn": {},
+  "active": {
+    "cast": {
+      "duration": 0.4,
+      "animation": {
+        "id": "spell_engine:weapon_cleave"
+      }
+    }
+  },
+  "release": {
+    "visuals": {
+      "particles": [
+        {
+          "id": "bubble",
+          "appearance": {},
+          "batch": {
+            "count": 30.0,
+            "shape": "CIRCLE",
+            "anchor": "ENTITY",
+            "min_speed": 0.3,
+            "max_speed": 0.6,
+            "vertical_origin": 1.0
+          }
+        },
+        {
+          "id": "splash",
+          "appearance": {},
+          "batch": {
+            "count": 30.0,
+            "shape": "CIRCLE",
+            "anchor": "ENTITY",
+            "min_speed": 0.3,
+            "max_speed": 0.6,
+            "vertical_origin": 1.0
+          }
+        }
+      ]
+    },
+    "sound": {
+      "id": "spell_engine:weapon_swipe_launch"
+    }
+  },
+  "target": {
+    "type": "AREA",
+    "area": {
+      "vertical_range_multiplier": 0.5,
+      "angle_degrees": 90.0
+    }
+  },
+  "impacts": [
+    {
+      "action": {
+        "type": "DAMAGE",
+        "damage": {
+          "spell_power_coefficient": 1.1,
+          "knockback": 1.0
+        }
+      }
+    },
+    {
+      "action": {
+        "type": "STATUS_EFFECT",
+        "status_effect": {
+          "effect_id": "minecraft:slowness",
+          "duration": 4,
+          "amplifier": 1
+        }
+      }
+    }
+  ],
+  "cost": {
+    "exhaust": 0.3,
+    "cooldown": {
+      "duration": 10,
+      "hosting_item": false
+    }
+  }
+}

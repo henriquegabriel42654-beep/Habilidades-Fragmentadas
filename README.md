@@ -22,6 +22,8 @@ Expande as habilidades de armas do **Spell Engine** (obrigatório) com habilidad
 - `tipo`: `espada`, `machado`, `maca`, `tridente`, `arco`, `besta`.
 - `itens` / `excluir`: `#tag`, `~regex` (no id do item) ou id exato.
 - Armas que já vêm com habilidades próprias de fábrica (ex.: armas do Archers) não são alteradas.
+- `versao_padrao`: quando o mod traz regras padrão com número maior, o arquivo é trocado (o antigo vira `.bak`). Para manter suas edições, aumente esse número no seu arquivo.
+- Os scripts em `tools/` geram as habilidades e ícones das armas do Cataclysm.
 
 ## Como usar no jogo
 

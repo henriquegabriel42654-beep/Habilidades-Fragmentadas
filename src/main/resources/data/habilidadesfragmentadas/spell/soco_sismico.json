@@ -1,0 +1,59 @@
+{
+  "school": "spell_power:physical_melee",
+  "range": 0.0,
+  "range_mechanic": "MELEE",
+  "tier": 2,
+  "learn": {},
+  "active": {
+    "cast": {
+      "duration": 0.4,
+      "animation": {
+        "id": "spell_engine:weapon_thrust_charge"
+      },
+      "start_sound": {
+        "id": "spell_engine:weapon_shing_a"
+      }
+    }
+  },
+  "target": {
+    "type": "NONE"
+  },
+  "deliver": {
+    "type": "MELEE",
+    "melee": {
+      "allow_airborne": false,
+      "attacks": [
+        {
+          "damage_bonus": 1.0,
+          "delay": 0.15,
+          "forward_momentum": 3.0,
+          "additional_strikes": 0,
+          "additional_strike_delay": 0.2,
+          "additional_hits_on_same_target": false,
+          "hitbox": {
+            "length": 1.0,
+            "width": 1.2,
+            "height": 0.8,
+            "arc": 120.0
+          },
+          "animation": {
+            "id": "spell_engine:weapon_thrust_full"
+          },
+          "swing_sound": {
+            "id": "spell_engine:weapon_hammer_swing"
+          },
+          "impact_sound": {
+            "id": "spell_engine:weapon_mace_smash_impact"
+          }
+        }
+      ]
+    }
+  },
+  "cost": {
+    "exhaust": 0.3,
+    "cooldown": {
+      "duration": 10,
+      "hosting_item": false
+    }
+  }
+}

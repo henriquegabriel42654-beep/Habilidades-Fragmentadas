@@ -8,7 +8,9 @@
       "itens": [
         "#minecraft:swords"
       ],
-      "excluir": [],
+      "excluir": [
+        "~^cataclysm:(khopesh|athame)$"
+      ],
       "habilidades": [
         "habilidadesfragmentadas:investida"
       ]
@@ -31,6 +33,207 @@
       "habilidades": [
         "habilidadesfragmentadas:saraivada"
       ]
+    },
+    {
+      "nome": "Cataclysm - Incinerador",
+      "tipo": "",
+      "itens": [
+        "cataclysm:the_incinerator"
+      ],
+      "excluir": [],
+      "habilidades": [
+        "habilidadesfragmentadas:erupcao_ardente"
+      ]
+    },
+    {
+      "nome": "Cataclysm - Imolador",
+      "tipo": "",
+      "itens": [
+        "cataclysm:the_immolator"
+      ],
+      "excluir": [],
+      "habilidades": [
+        "habilidadesfragmentadas:sopro_do_imolador"
+      ]
+    },
+    {
+      "nome": "Cataclysm - Aniquilador",
+      "tipo": "",
+      "itens": [
+        "cataclysm:the_annihilator"
+      ],
+      "excluir": [],
+      "habilidades": [
+        "habilidadesfragmentadas:impacto_aniquilador"
+      ]
+    },
+    {
+      "nome": "Cataclysm - Forja Infernal",
+      "tipo": "",
+      "itens": [
+        "cataclysm:infernal_forge"
+      ],
+      "excluir": [],
+      "habilidades": [
+        "habilidadesfragmentadas:terremoto"
+      ]
+    },
+    {
+      "nome": "Cataclysm - Brontes",
+      "tipo": "",
+      "itens": [
+        "cataclysm:brontes"
+      ],
+      "excluir": [],
+      "habilidades": [
+        "habilidadesfragmentadas:terremoto"
+      ]
+    },
+    {
+      "nome": "Cataclysm - Forja do Vazio",
+      "tipo": "",
+      "itens": [
+        "cataclysm:void_forge"
+      ],
+      "excluir": [],
+      "habilidades": [
+        "habilidadesfragmentadas:colapso_do_vazio"
+      ]
+    },
+    {
+      "nome": "Cataclysm - Manopla da Guarda",
+      "tipo": "",
+      "itens": [
+        "cataclysm:gauntlet_of_guard"
+      ],
+      "excluir": [],
+      "habilidades": [
+        "habilidadesfragmentadas:soco_sismico"
+      ]
+    },
+    {
+      "nome": "Cataclysm - Manopla do Baluarte",
+      "tipo": "",
+      "itens": [
+        "cataclysm:gauntlet_of_bulwark"
+      ],
+      "excluir": [],
+      "habilidades": [
+        "habilidadesfragmentadas:postura_inabalavel"
+      ]
+    },
+    {
+      "nome": "Cataclysm - Manopla do Redemoinho",
+      "tipo": "",
+      "itens": [
+        "cataclysm:gauntlet_of_maelstrom"
+      ],
+      "excluir": [],
+      "habilidades": [
+        "habilidadesfragmentadas:redemoinho"
+      ]
+    },
+    {
+      "nome": "Cataclysm - Retalhador",
+      "tipo": "",
+      "itens": [
+        "cataclysm:meat_shredder"
+      ],
+      "excluir": [],
+      "habilidades": [
+        "habilidadesfragmentadas:retalhar"
+      ]
+    },
+    {
+      "nome": "Cataclysm - Rasgador de Almas",
+      "tipo": "",
+      "itens": [
+        "cataclysm:soul_render"
+      ],
+      "excluir": [],
+      "habilidades": [
+        "habilidadesfragmentadas:ceifa_de_almas"
+      ]
+    },
+    {
+      "nome": "Cataclysm - Garras da Maré",
+      "tipo": "",
+      "itens": [
+        "cataclysm:tidal_claws"
+      ],
+      "excluir": [],
+      "habilidades": [
+        "habilidadesfragmentadas:mare_cortante"
+      ]
+    },
+    {
+      "nome": "Cataclysm - Khopesh",
+      "tipo": "",
+      "itens": [
+        "cataclysm:khopesh"
+      ],
+      "excluir": [],
+      "habilidades": [
+        "habilidadesfragmentadas:corte_do_deserto"
+      ]
+    },
+    {
+      "nome": "Cataclysm - Athame",
+      "tipo": "",
+      "itens": [
+        "cataclysm:athame"
+      ],
+      "excluir": [],
+      "habilidades": [
+        "habilidadesfragmentadas:passo_sombrio"
+      ]
+    },
+    {
+      "nome": "Cataclysm - Lança Ancestral",
+      "tipo": "",
+      "itens": [
+        "cataclysm:ancient_spear"
+      ],
+      "excluir": [],
+      "habilidades": [
+        "habilidadesfragmentadas:investida_ancestral"
+      ]
+    },
+    {
+      "nome": "Cataclysm - Lança e Bardiche de Coral",
+      "tipo": "",
+      "itens": [
+        "~^cataclysm:coral_(spear|bardiche)$"
+      ],
+      "excluir": [],
+      "habilidades": [
+        "habilidadesfragmentadas:onda_de_coral"
+      ]
+    },
+    {
+      "nome": "Cataclysm - Astrape e Ceraunus",
+      "tipo": "",
+      "itens": [
+        "~^cataclysm:(astrape|ceraunus)$"
+      ],
+      "excluir": [],
+      "habilidades": [
+        "habilidadesfragmentadas:descarga_relampago"
+      ]
+    },
+    {
+      "nome": "Cataclysm - Arco Amaldiçoado",
+      "tipo": "",
+      "itens": [
+        "cataclysm:cursed_bow"
+      ],
+      "excluir": [],
+      "habilidades": [
+        "habilidadesfragmentadas:flecha_amaldicoada",
+        "habilidadesfragmentadas:salto_evasivo"
+      ],
+      "acesso": "ARCHERY"
     }
-  ]
+  ],
+  "versao_padrao": 2
 }
