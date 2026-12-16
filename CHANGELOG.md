@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1 — recarga mais visível
+
+- A recarga das habilidades na barra do Spell Engine agora aparece em **vermelho**: o ícone fica escurecido em vermelho, um véu vermelho forte desce conforme a recarga acaba e uma borda vermelha fica em volta até a habilidade ficar pronta (antes era um véu branco fraco).
+- Vale para todas as habilidades da barra, inclusive as do Spell Engine e do Archers.
+
 ## 0.2.0 — armas do Cataclysm
 
 - 17 habilidades novas, uma temática para cada arma do L_Ender's Cataclysm (com ícone próprio):

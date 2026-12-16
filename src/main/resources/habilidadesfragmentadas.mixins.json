@@ -1,0 +1,12 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "com.henriquegabriel.habilidades.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "RecargaVermelhaMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}
