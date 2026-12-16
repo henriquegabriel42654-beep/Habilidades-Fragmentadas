@@ -1,0 +1,60 @@
+{
+  "school": "spell_power:physical_ranged",
+  "range": 0.0,
+  "tier": 1,
+  "learn": {},
+  "active": {
+    "cast": {
+      "duration": 0.6,
+      "animation": {
+        "id": "spell_engine:archery_pull"
+      },
+      "animates_ranged_weapon": true
+    }
+  },
+  "release": {
+    "animation": {
+      "id": "spell_engine:archery_release"
+    }
+  },
+  "target": {
+    "type": "AIM",
+    "aim": {}
+  },
+  "deliver": {
+    "type": "SHOOT_ARROW",
+    "shoot_arrow": {
+      "launch_properties": {
+        "velocity": 4.0
+      }
+    }
+  },
+  "arrow_perks": {
+    "damage_multiplier": 1.5,
+    "pierce": 4,
+    "bypass_iframes": true,
+    "knockback": 0.5,
+    "travel_particles": [
+      {
+        "id": "crit",
+        "appearance": {},
+        "batch": {
+          "count": 2.0,
+          "shape": "CIRCLE",
+          "anchor": "ENTITY",
+          "max_speed": 0.05
+        }
+      }
+    ]
+  },
+  "cost": {
+    "cooldown": {
+      "duration": 10.0,
+      "hosting_item": false
+    },
+    "item": {
+      "id": "arrow",
+      "consume": false
+    }
+  }
+}

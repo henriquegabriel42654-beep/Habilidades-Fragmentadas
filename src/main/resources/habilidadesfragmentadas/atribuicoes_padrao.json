@@ -1,0 +1,36 @@
+{
+  "_leia": "Cada regra acrescenta habilidades às armas que combinam com ela. 'tipo' pode ser espada, machado, maca, tridente, arco ou besta. 'itens' e 'excluir' aceitam #tag, ~regex ou id exato. Mudanças valem ao reiniciar o mundo.",
+  "ativado": true,
+  "regras": [
+    {
+      "nome": "Espadas",
+      "tipo": "espada",
+      "itens": [
+        "#minecraft:swords"
+      ],
+      "excluir": [],
+      "habilidades": [
+        "habilidadesfragmentadas:investida"
+      ]
+    },
+    {
+      "nome": "Arcos",
+      "tipo": "arco",
+      "itens": [],
+      "excluir": [],
+      "habilidades": [
+        "habilidadesfragmentadas:flecha_perfurante",
+        "habilidadesfragmentadas:salto_evasivo"
+      ]
+    },
+    {
+      "nome": "Bestas",
+      "tipo": "besta",
+      "itens": [],
+      "excluir": [],
+      "habilidades": [
+        "habilidadesfragmentadas:saraivada"
+      ]
+    }
+  ]
+}

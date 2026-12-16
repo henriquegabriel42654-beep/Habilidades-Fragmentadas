@@ -1,0 +1,58 @@
+{
+  "school": "spell_power:physical_ranged",
+  "range": 0.0,
+  "tier": 1,
+  "learn": {},
+  "active": {},
+  "release": {
+    "animation": {
+      "id": "spell_engine:dodge"
+    },
+    "sound": {
+      "id": "spell_engine:dodge"
+    },
+    "visuals": {
+      "particles": [
+        {
+          "id": "cloud",
+          "appearance": {},
+          "batch": {
+            "count": 12.0,
+            "shape": "CIRCLE",
+            "anchor": "ENTITY",
+            "vertical_origin": 0.1,
+            "min_speed": 0.1,
+            "max_speed": 0.2
+          }
+        }
+      ]
+    }
+  },
+  "target": {
+    "type": "CASTER"
+  },
+  "impacts": [
+    {
+      "action": {
+        "type": "VELOCITY",
+        "velocity": {
+          "frame": "LOOK",
+          "push": {
+            "x": 0.0,
+            "y": 0.45,
+            "z": -1.3
+          },
+          "reset_velocity": true,
+          "intent": "HELPFUL"
+        }
+      }
+    }
+  ],
+  "cost": {
+    "exhaust": 0.2,
+    "cooldown": {
+      "duration": 6.0,
+      "hosting_item": false
+    }
+  }
+}

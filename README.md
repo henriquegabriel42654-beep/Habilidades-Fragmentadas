@@ -1,25 +1,34 @@
+# Habilidades Fragmentadas
 
-Installation information
-=======
+Mod do modpack **Minecraft fragmentado** (Minecraft 1.21.1, NeoForge 21.1).
+Expande as habilidades de armas do **Spell Engine** (obrigatório) com habilidades novas.
 
-This template repository can be directly cloned to get you started with a new
-mod. Simply create a new repository cloned from this one, by following the
-instructions provided by [GitHub](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template).
+## Como funciona
 
-Once you have your clone, simply open the repository in the IDE of your choice. The usual recommendation for an IDE is either IntelliJ IDEA or Eclipse.
+- Cada habilidade é um arquivo JSON em `src/main/resources/data/habilidadesfragmentadas/spell/`,
+  no mesmo formato das habilidades do Spell Engine e do Archers.
+- Ícones: `assets/habilidadesfragmentadas/textures/spell/<habilidade>.png` (16x16).
+- Nomes e descrições: `assets/habilidadesfragmentadas/lang/pt_br.json` e `en_us.json`.
+- Ao iniciar o mundo, o mod soma as habilidades às armas conforme
+  `config/habilidadesfragmentadas/atribuicoes.json` (criado na primeira vez).
 
-If at any point you are missing libraries in your IDE, or you've run into problems you can
-run `gradlew --refresh-dependencies` to refresh the local cache. `gradlew clean` to reset everything 
-{this does not affect your code} and then start the process again.
+### Regras do arquivo de atribuições
 
-Mapping Names:
-============
-By default, the MDK is configured to use the official mapping names from Mojang for methods and fields 
-in the Minecraft codebase. These names are covered by a specific license. All modders should be aware of this
-license. For the latest license text, refer to the mapping file itself, or the reference copy here:
-https://github.com/NeoForged/NeoForm/blob/main/Mojang.md
+```json
+{ "nome": "Arcos", "tipo": "arco", "itens": ["#c:tools/bow"], "excluir": [],
+  "habilidades": ["habilidadesfragmentadas:flecha_perfurante"] }
+```
 
-Additional Resources: 
-==========
-Community Documentation: https://docs.neoforged.net/  
-NeoForged Discord: https://discord.neoforged.net/
+- `tipo`: `espada`, `machado`, `maca`, `tridente`, `arco`, `besta`.
+- `itens` / `excluir`: `#tag`, `~regex` (no id do item) ou id exato.
+- Armas que já vêm com habilidades próprias de fábrica (ex.: armas do Archers) não são alteradas.
+
+## Como usar no jogo
+
+As habilidades aparecem na barra de habilidades do Spell Engine quando a arma está na mão.
+A primeira habilidade de uma espada fica no botão direito; as outras usam as teclas
+**Spell Hotbar 1, 2, 3...** (Opções → Controles → Spell Engine), que vêm sem tecla definida.
+
+## Versões
+
+Cada push gera uma Release com o jar. Veja o [CHANGELOG](CHANGELOG.md).

@@ -1,0 +1,10 @@
+{
+  "spell.habilidadesfragmentadas.investida.name": "Lunge",
+  "spell.habilidadesfragmentadas.investida.description": "Dashes forward and strikes everything ahead for 50% more damage.",
+  "spell.habilidadesfragmentadas.flecha_perfurante.name": "Piercing Arrow",
+  "spell.habilidadesfragmentadas.flecha_perfurante.description": "Fires a fast arrow that pierces up to 4 enemies and deals 50% more damage.",
+  "spell.habilidadesfragmentadas.salto_evasivo.name": "Evasive Leap",
+  "spell.habilidadesfragmentadas.salto_evasivo.description": "Leaps backwards, putting distance between you and the enemy.",
+  "spell.habilidadesfragmentadas.saraivada.name": "Volley",
+  "spell.habilidadesfragmentadas.saraivada.description": "Fires 4 bolts in quick succession, knocking enemies back."
+}
