@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.2 — correção de travamento
+
+- Corrigido: usar a **Saraivada** (besta) fechava o jogo (erro "cast.animation is null"). A habilidade estava sem animação de preparo; agora usa a animação de puxar e soltar.
+- Conferidas todas as outras habilidades: nenhuma outra tinha esse problema.
+
 ## 0.2.1 — recarga mais visível
 
 - A recarga das habilidades na barra do Spell Engine agora aparece em **vermelho**: o ícone fica escurecido em vermelho, um véu vermelho forte desce conforme a recarga acaba e uma borda vermelha fica em volta até a habilidade ficar pronta (antes era um véu branco fraco).

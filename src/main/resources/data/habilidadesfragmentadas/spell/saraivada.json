@@ -5,7 +5,10 @@
   "learn": {},
   "active": {
     "cast": {
-      "duration": 0.5
+      "duration": 0.5,
+      "animation": {
+        "id": "spell_engine:archery_pull"
+      }
     }
   },
   "target": {
@@ -36,6 +39,11 @@
     "item": {
       "id": "arrow",
       "consume": false
+    }
+  },
+  "release": {
+    "animation": {
+      "id": "spell_engine:archery_release"
     }
   }
 }
