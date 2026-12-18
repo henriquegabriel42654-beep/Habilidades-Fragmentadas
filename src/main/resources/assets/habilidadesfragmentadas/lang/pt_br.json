@@ -40,5 +40,11 @@
   "spell.habilidadesfragmentadas.descarga_relampago.name": "Descarga Relâmpago",
   "spell.habilidadesfragmentadas.descarga_relampago.description": "Descarrega eletricidade ao redor, paralisando e marcando os inimigos.",
   "spell.habilidadesfragmentadas.flecha_amaldicoada.name": "Flecha Amaldiçoada",
-  "spell.habilidadesfragmentadas.flecha_amaldicoada.description": "Dispara uma flecha que aplica Murchar no alvo."
+  "spell.habilidadesfragmentadas.flecha_amaldicoada.description": "Dispara uma flecha que aplica Murchar no alvo.",
+  "item.habilidadesfragmentadas.monoculo_do_cacador": "Monóculo do Caçador",
+  "item.habilidadesfragmentadas.monoculo_do_cacador.dica1": "Com arco ou besta na mão, mostra o ponto fraco dos monstros.",
+  "item.habilidadesfragmentadas.monoculo_do_cacador.dica2": "Flechas no ponto fraco causam +75% de dano.",
+  "item.habilidadesfragmentadas.monoculo_do_cacador.dica3": "Revela o núcleo instável das fendas.",
+  "curios.identifier.monoculo": "Monóculo",
+  "curios.modifiers.monoculo": "Quando equipado:"
 }

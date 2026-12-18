@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.0 — Monóculo do Caçador
+
+- Novo item: **Monóculo do Caçador**, com **slot próprio no Curios** ("Monóculo").
+- Com o monóculo equipado e um **arco ou besta na mão**, os monstros a até 24 blocos que você enxerga mostram uma **mira vermelha** no ponto fraco (cabeça, peito ou pernas).
+- Flecha ou virote que passa pela mira causa **+75% de dano**, com som de crítico e partículas. O ponto muda de lugar a cada acerto e sozinho a cada 6 s (bosses: mira menor e troca a cada 3 s).
+- Só as flechas de quem usa o monóculo contam.
+- Nas fendas, o monóculo mostra o **núcleo instável** (mira roxa que gira em volta da fenda). Precisa do **Fendas do Colapso 1.7.0** ou mais novo: 5 acertos fecham uma fenda aleatória (recompensa pela metade) e, nas de território, cada acerto bane a onda atual (o boss continua obrigatório).
+- Receita (mesa de trabalho): lingote de ouro em cima, painel de vidro + olho de aranha + painel de vidro no meio, um **Núcleo de Fenda** (qualquer tipo) embaixo.
+- O mod agora precisa do **Curios** instalado (já está no pack).
+
 ## 0.2.2 — correção de travamento
 
 - Corrigido: usar a **Saraivada** (besta) fechava o jogo (erro "cast.animation is null"). A habilidade estava sem animação de preparo; agora usa a animação de puxar e soltar.

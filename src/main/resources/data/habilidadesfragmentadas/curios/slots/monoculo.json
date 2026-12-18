@@ -1,0 +1,9 @@
+{
+  "size": 1,
+  "order": 205,
+  "icon": "habilidadesfragmentadas:slot/monoculo",
+  "validators": [
+    "curios:tag"
+  ],
+  "add_cosmetic": false
+}

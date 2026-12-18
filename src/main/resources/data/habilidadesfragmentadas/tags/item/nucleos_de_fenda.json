@@ -1,0 +1,24 @@
+{
+  "values": [
+    {
+      "id": "fendasdocolapso:nucleo_ardente",
+      "required": false
+    },
+    {
+      "id": "fendasdocolapso:nucleo_gelida",
+      "required": false
+    },
+    {
+      "id": "fendasdocolapso:nucleo_do_vazio",
+      "required": false
+    },
+    {
+      "id": "fendasdocolapso:nucleo_ancestral",
+      "required": false
+    },
+    {
+      "id": "fendasdocolapso:nucleo_sombria",
+      "required": false
+    }
+  ]
+}

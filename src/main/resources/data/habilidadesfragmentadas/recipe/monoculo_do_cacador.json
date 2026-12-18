@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " O ",
+    "GEG",
+    " N "
+  ],
+  "key": {
+    "O": {
+      "item": "minecraft:gold_ingot"
+    },
+    "G": {
+      "item": "minecraft:glass_pane"
+    },
+    "E": {
+      "item": "minecraft:spider_eye"
+    },
+    "N": {
+      "tag": "habilidadesfragmentadas:nucleos_de_fenda"
+    }
+  },
+  "result": {
+    "id": "habilidadesfragmentadas:monoculo_do_cacador",
+    "count": 1
+  }
+}
