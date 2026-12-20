@@ -29,8 +29,6 @@ import org.joml.Matrix4f;
 public final class MiraDoMonoculo {
     private static final ResourceLocation MIRA =
             ResourceLocation.fromNamespaceAndPath(HabilidadesFragmentadas.MODID, "textures/misc/mira.png");
-    private static final ResourceLocation MIRA_CHEFE =
-            ResourceLocation.fromNamespaceAndPath(HabilidadesFragmentadas.MODID, "textures/misc/mira_chefe.png");
     private static final ResourceLocation MIRA_NUCLEO =
             ResourceLocation.fromNamespaceAndPath(HabilidadesFragmentadas.MODID, "textures/misc/mira_nucleo.png");
 
@@ -89,10 +87,9 @@ public final class MiraDoMonoculo {
             Vec3 ponto = PontoFraco.posicao(alvo.getPosition(parcial), rot, alvo.getBbWidth(), alvo.getBbHeight(),
                     alvo.getId(), tempo, trocas, chefe);
             float tamanho = (float) PontoFraco.raio(chefe, alvo.getBbWidth()) * 0.8F;
-            quad(pose, buffers, chefe ? MIRA_CHEFE : MIRA, ponto, cam, camera, tamanho, tempo, 230);
+            quad(pose, buffers, MIRA, ponto, cam, camera, tamanho, tempo, 230);
         }
         buffers.endBatch(RenderType.textSeeThrough(MIRA));
-        buffers.endBatch(RenderType.textSeeThrough(MIRA_CHEFE));
         buffers.endBatch(RenderType.textSeeThrough(MIRA_NUCLEO));
     }
 

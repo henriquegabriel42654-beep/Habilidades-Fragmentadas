@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.5 — bosses com a mira normal
+
+- Os bosses voltaram a usar a mesma mira vermelha dos monstros comuns (desfeita a mira própria dos bosses da 0.3.3). A mira roxa nova fica só no núcleo das fendas.
+
 ## 0.3.4 — mira das fendas
 
 - Trocada a textura da mira do núcleo instável das fendas pela arte nova (Mira-boss.png).
