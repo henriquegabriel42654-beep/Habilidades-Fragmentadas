@@ -174,7 +174,7 @@ public final class AljavaDaConfusao {
             if (stack.isEmpty() || !aceita.test(stack)) continue;
             boolean novo = true;
             for (ItemStack t : tipos) {
-                if (ItemStack.isSameItemSameComponents(t, stack)) { novo = false; break; }
+                if (mesmoTipo(t, stack)) { novo = false; break; }
             }
             if (novo) tipos.add(stack);
         }
@@ -285,6 +285,12 @@ public final class AljavaDaConfusao {
                 HabilidadesFragmentadas.LOGGER.debug("[Habilidades Fragmentadas] Falha na aljava do Archery Revamped: {}", e.toString());
             }
         }
+    }
+
+    /** Mesmo tipo de flecha: mesmo item e mesma poção (ignora outros dados, como os de outros mods). */
+    static boolean mesmoTipo(ItemStack a, ItemStack b) {
+        return a.is(b.getItem()) && java.util.Objects.equals(
+                a.get(DataComponents.POTION_CONTENTS), b.get(DataComponents.POTION_CONTENTS));
     }
 
     static long misturar(long x) {

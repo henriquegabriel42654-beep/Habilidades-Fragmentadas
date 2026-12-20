@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.3 — flechas com efeito de volta e boss mais justo
+
+- **Flechas espectrais e com efeito voltaram a funcionar:** o Archery Revamped troca toda flecha disparada pela flecha própria dele, que não aplicava o brilho da espectral nem a poção das flechas com efeito (em qualquer arco do pack). Agora, quando essa flecha causa dano, o efeito do item original é aplicado (brilho por 10 s; poção com a duração dividida por 8, igual ao Minecraft).
+- **Aljava da Confusão:** a mesma flecha não conta mais como dois tipos (antes a espectral saía a cada dois tiros). Agora compara só o item e a poção.
+- **Ponto fraco mais justo:** nos bosses ele troca de lugar a cada 5 s (antes 3 s); a área de acerto ficou maior (mínimo 0,6 bloco); e, se a flecha saiu antes de o ponto trocar, o lugar antigo ainda vale por 0,75 s.
+
 ## 0.4.2 — mira no lado certo
 
 - **Ponto fraco sempre do lado de quem atira:** a mira agora fica na face do monstro virada para você, e não mais na frente do corpo dele. Antes, quando o monstro estava de costas, a mira aparecia "por cima" do corpo, mas o ponto de verdade ficava do outro lado.

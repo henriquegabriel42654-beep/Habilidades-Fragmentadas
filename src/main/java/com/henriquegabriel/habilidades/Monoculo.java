@@ -102,10 +102,16 @@ public final class Monoculo {
         if (direcao.lengthSqr() < 1.0E-6) return;
         Vec3 olho = arrow.getOwner() != null ? arrow.getOwner().getEyePosition()
                 : hit.getLocation().subtract(direcao.normalize().scale(10));
+        double raio = PontoFraco.raio(chefe, alvo.getBbWidth());
         Vec3 ponto = PontoFraco.posicao(alvo.position(), olho, alvo.getBbWidth(), alvo.getBbHeight(),
                 alvo.getId(), level.getGameTime(), trocas, chefe);
-        double distancia = PontoFraco.distanciaDaReta(ponto, hit.getLocation(), direcao);
-        if (distancia > PontoFraco.raio(chefe, alvo.getBbWidth())) return;
+        if (PontoFraco.distanciaDaReta(ponto, hit.getLocation(), direcao) > raio) {
+            // a flecha pode ter saído antes do ponto trocar de lugar: vale o lugar de até 0,75 s atrás
+            Vec3 antes = PontoFraco.posicao(alvo.position(), olho, alvo.getBbWidth(), alvo.getBbHeight(),
+                    alvo.getId(), level.getGameTime() - 15, trocas, chefe);
+            if (PontoFraco.distanciaDaReta(antes, hit.getLocation(), direcao) > raio) return;
+            ponto = antes;
+        }
 
         // Acertou o ponto fraco: +75% de dano nesta flecha
         arrow.setBaseDamage(arrow.getBaseDamage() * PontoFraco.BONUS_DE_DANO);

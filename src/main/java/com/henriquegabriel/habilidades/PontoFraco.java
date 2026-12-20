@@ -47,14 +47,14 @@ public final class PontoFraco {
         return FENDA.equals(BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()));
     }
 
-    /** Ticks até o ponto mudar de lugar sozinho: 6 s nos monstros, 3 s nos bosses. */
+    /** Ticks até o ponto mudar de lugar sozinho: 6 s nos monstros, 5 s nos bosses. */
     public static int periodo(boolean chefe) {
-        return chefe ? 60 : 120;
+        return chefe ? 100 : 120;
     }
 
     /** Raio do acerto em blocos (bosses: menor, mas cresce com o tamanho do bicho). */
     public static double raio(boolean chefe, float largura) {
-        return Math.max(chefe ? 0.45 : 0.55, largura * (chefe ? 0.18 : 0.25));
+        return Math.max(0.6, largura * (chefe ? 0.2 : 0.25));
     }
 
     /**

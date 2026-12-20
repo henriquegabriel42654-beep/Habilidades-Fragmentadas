@@ -25,6 +25,7 @@ public class HabilidadesFragmentadas {
         Registro.registrar(modBus);
         Monoculo.registrar(modBus);
         AljavaDaConfusao.registrar(modBus);
+        EfeitosDeFlecha.registrar();
         if (net.neoforged.fml.loading.FMLEnvironment.dist.isClient()) {
             com.henriquegabriel.habilidades.client.MiraDoMonoculo.registrar();
             com.henriquegabriel.habilidades.client.TeclaDaAljava.registrar(modBus);
