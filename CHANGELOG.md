@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.3 — mira dos bosses
+
+- Os **bosses** agora mostram uma mira própria no ponto fraco (Mira-boss.png, roxa). Os monstros comuns continuam com a mira vermelha, e o núcleo das fendas com a mira dele.
+
 ## 0.3.2 — textura do monóculo
 
 - Trocada a textura do item Monóculo do Caçador pela arte nova (Monóculo.png). O ícone do slot vazio no Curios continua o mesmo.
