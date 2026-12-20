@@ -61,5 +61,5 @@
   "curios.identifier.aljava_confusao": "Aljava da Confusão",
   "curios.modifiers.aljava_confusao": "Quando equipada:",
   "mensagem.habilidadesfragmentadas.ponto_fraco": "PONTO FRACO! +75%",
-  "death.attack.habilidadesfragmentadas.ponto_fraco": "%1$s levou uma flechada no ponto fraco"
+  "mensagem.habilidadesfragmentadas.ponto_fraco_armadura": "PONTO FRACO! ARMADURA RACHANDO"
 }

@@ -1,8 +1,12 @@
 # Changelog
 
+## 0.4.5 — ponto fraco do Forjonauta só racha a armadura
+
+- **Forjonauta Férreo:** a flecha no ponto fraco não causa dano (desfeito o dano da 0.4.4). Ela some no ponto em vez de bater e voltar, e conta para o 3/3. O aviso na tela mostra "PONTO FRACO! ARMADURA RACHANDO" no lugar de "+75%". Para causar dano, continua sendo pelas costas quando ele fica frágil.
+
 ## 0.4.4 — flecha no ponto fraco do Forjonauta conta
 
-- **Forjonauta Férreo:** a flecha que acerta o ponto fraco não bate mais na armadura e volta. Ela entra, causa o dano (com o +75%) e conta para o 3/3. Flechas fora do ponto fraco continuam rebatendo, como no Mowzie's Mobs. O abate e o XP continuam sendo do jogador.
+- **Forjonauta Férreo:** a flecha que acerta o ponto fraco não bate mais na armadura e volta. Ela entra, causa o dano (com o +75%) e conta para o 3/3.
 
 ## 0.4.3 — flechas com efeito de volta e boss mais justo
 

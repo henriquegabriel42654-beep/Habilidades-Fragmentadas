@@ -30,6 +30,8 @@ public final class PontoFraco {
 
     /** Hora (ms) do último acerto no ponto fraco deste jogador, para o marcador na tela. */
     public static volatile long ultimoAcertoCliente;
+    /** O último acerto foi numa armadura (Forjonauta): mostra "ARMADURA RACHANDO" em vez de +75%. */
+    public static volatile boolean ultimoAcertoArmadura;
 
     private PontoFraco() { }
 

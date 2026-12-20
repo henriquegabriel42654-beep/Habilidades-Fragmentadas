@@ -46,10 +46,11 @@ public final class Monoculo {
     }
 
     /** Avisa quem atirou que acertou o ponto fraco (para o marcador na tela). */
-    public record AcertoPayload() implements CustomPacketPayload {
+    public record AcertoPayload(boolean armadura) implements CustomPacketPayload {
         public static final Type<AcertoPayload> TYPE =
                 new Type<>(ResourceLocation.fromNamespaceAndPath(HabilidadesFragmentadas.MODID, "acerto_ponto_fraco"));
-        public static final StreamCodec<ByteBuf, AcertoPayload> CODEC = StreamCodec.unit(new AcertoPayload());
+        public static final StreamCodec<ByteBuf, AcertoPayload> CODEC = StreamCodec.of(
+                (buf, p) -> buf.writeBoolean(p.armadura()), buf -> new AcertoPayload(buf.readBoolean()));
 
         @Override
         public Type<? extends CustomPacketPayload> type() {
@@ -63,7 +64,10 @@ public final class Monoculo {
                 .playToClient(TrocaPayload.TYPE, TrocaPayload.CODEC, (payload, context) ->
                         context.enqueueWork(() -> PontoFraco.TROCAS_CLIENTE.put(payload.entidade(), payload.trocas())))
                 .playToClient(AcertoPayload.TYPE, AcertoPayload.CODEC, (payload, context) ->
-                        context.enqueueWork(() -> PontoFraco.ultimoAcertoCliente = System.currentTimeMillis())));
+                        context.enqueueWork(() -> {
+                            PontoFraco.ultimoAcertoArmadura = payload.armadura();
+                            PontoFraco.ultimoAcertoCliente = System.currentTimeMillis();
+                        })));
 
         NeoForge.EVENT_BUS.addListener(EntityJoinLevelEvent.class, Monoculo::flechaNova);
         NeoForge.EVENT_BUS.addListener(ProjectileImpactEvent.class, Monoculo::impacto);
@@ -113,8 +117,17 @@ public final class Monoculo {
             ponto = antes;
         }
 
-        // Acertou o ponto fraco: +75% de dano nesta flecha
-        arrow.setBaseDamage(arrow.getBaseDamage() * PontoFraco.BONUS_DE_DANO);
+        // Forjonauta Férreo: o acerto não causa dano, só racha a armadura (3 acertos = frágil pelas costas).
+        // A flecha fica presa no ponto em vez de bater e voltar, para o jogador ver que contou.
+        boolean armadura = ForjonautaFragil.ehForjonauta(alvo);
+        if (armadura) {
+            ForjonautaFragil.acertou(level, alvo, arrow.getOwner());
+            event.setCanceled(true);
+            arrow.discard();
+        } else {
+            // Acertou o ponto fraco: +75% de dano nesta flecha
+            arrow.setBaseDamage(arrow.getBaseDamage() * PontoFraco.BONUS_DE_DANO);
+        }
         level.sendParticles(ParticleTypes.FLASH, ponto.x, ponto.y, ponto.z, 1, 0, 0, 0, 0);
         level.sendParticles(ParticleTypes.CRIT, ponto.x, ponto.y, ponto.z, 45, 0.25, 0.25, 0.25, 0.6);
         level.sendParticles(ParticleTypes.ENCHANTED_HIT, ponto.x, ponto.y, ponto.z, 25, 0.2, 0.2, 0.2, 0.5);
@@ -123,18 +136,9 @@ public final class Monoculo {
         if (arrow.getOwner() instanceof ServerPlayer dono) {
             dono.playNotifySound(SoundEvents.ARROW_HIT_PLAYER, SoundSource.PLAYERS, 0.9F, 1.6F);
             dono.playNotifySound(SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1.0F, 1.8F);
-            PacketDistributor.sendToPlayer(dono, new AcertoPayload());
+            PacketDistributor.sendToPlayer(dono, new AcertoPayload(armadura));
         }
 
-        // Forjonauta Férreo: a cada 3 acertos fica vulnerável pelas costas
-        if (ForjonautaFragil.ehForjonauta(alvo)) {
-            ForjonautaFragil.acertou(level, alvo, arrow.getOwner());
-            // a flecha entra no ponto fraco em vez de bater na armadura e voltar
-            if (ForjonautaFragil.danoNoPontoFraco(level, alvo, arrow)) {
-                event.setCanceled(true);
-                arrow.discard();
-            }
-        }
 
         // O ponto muda de lugar
         int novas = trocas + 1;

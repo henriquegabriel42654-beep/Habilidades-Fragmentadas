@@ -53,7 +53,8 @@ public final class MarcadorDeAcerto {
             }
         }
 
-        Component texto = Component.translatable("mensagem.habilidadesfragmentadas.ponto_fraco");
+        Component texto = Component.translatable(PontoFraco.ultimoAcertoArmadura
+                ? "mensagem.habilidadesfragmentadas.ponto_fraco_armadura" : "mensagem.habilidadesfragmentadas.ponto_fraco");
         g.drawCenteredString(mc.font, texto, cx, cy + 16, vermelho);
     }
 }
