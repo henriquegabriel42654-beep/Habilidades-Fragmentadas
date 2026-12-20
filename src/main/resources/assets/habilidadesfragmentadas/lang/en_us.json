@@ -59,5 +59,6 @@
   "key.habilidadesfragmentadas.modo_aljava": "Change Quiver of Confusion mode",
   "key.categories.habilidadesfragmentadas": "Habilidades Fragmentadas",
   "curios.identifier.aljava_confusao": "Quiver of Confusion",
-  "curios.modifiers.aljava_confusao": "When equipped:"
+  "curios.modifiers.aljava_confusao": "When equipped:",
+  "mensagem.habilidadesfragmentadas.ponto_fraco": "WEAK POINT! +75%"
 }

@@ -45,11 +45,25 @@ public final class Monoculo {
         }
     }
 
+    /** Avisa quem atirou que acertou o ponto fraco (para o marcador na tela). */
+    public record AcertoPayload() implements CustomPacketPayload {
+        public static final Type<AcertoPayload> TYPE =
+                new Type<>(ResourceLocation.fromNamespaceAndPath(HabilidadesFragmentadas.MODID, "acerto_ponto_fraco"));
+        public static final StreamCodec<ByteBuf, AcertoPayload> CODEC = StreamCodec.unit(new AcertoPayload());
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
     public static void registrar(IEventBus modBus) {
         modBus.addListener(RegisterPayloadHandlersEvent.class, event -> event.registrar("1")
                 .optional()
                 .playToClient(TrocaPayload.TYPE, TrocaPayload.CODEC, (payload, context) ->
-                        context.enqueueWork(() -> PontoFraco.TROCAS_CLIENTE.put(payload.entidade(), payload.trocas()))));
+                        context.enqueueWork(() -> PontoFraco.TROCAS_CLIENTE.put(payload.entidade(), payload.trocas())))
+                .playToClient(AcertoPayload.TYPE, AcertoPayload.CODEC, (payload, context) ->
+                        context.enqueueWork(() -> PontoFraco.ultimoAcertoCliente = System.currentTimeMillis())));
 
         NeoForge.EVENT_BUS.addListener(EntityJoinLevelEvent.class, Monoculo::flechaNova);
         NeoForge.EVENT_BUS.addListener(ProjectileImpactEvent.class, Monoculo::impacto);
@@ -94,11 +108,15 @@ public final class Monoculo {
 
         // Acertou o ponto fraco: +75% de dano nesta flecha
         arrow.setBaseDamage(arrow.getBaseDamage() * PontoFraco.BONUS_DE_DANO);
-        level.sendParticles(ParticleTypes.CRIT, ponto.x, ponto.y, ponto.z, 20, 0.15, 0.15, 0.15, 0.4);
-        level.sendParticles(ParticleTypes.DAMAGE_INDICATOR, ponto.x, ponto.y, ponto.z, 4, 0.1, 0.1, 0.1, 0.1);
-        level.playSound(null, ponto.x, ponto.y, ponto.z, SoundEvents.PLAYER_ATTACK_CRIT, SoundSource.PLAYERS, 1.0F, 1.2F);
+        level.sendParticles(ParticleTypes.FLASH, ponto.x, ponto.y, ponto.z, 1, 0, 0, 0, 0);
+        level.sendParticles(ParticleTypes.CRIT, ponto.x, ponto.y, ponto.z, 45, 0.25, 0.25, 0.25, 0.6);
+        level.sendParticles(ParticleTypes.ENCHANTED_HIT, ponto.x, ponto.y, ponto.z, 25, 0.2, 0.2, 0.2, 0.5);
+        level.sendParticles(ParticleTypes.DAMAGE_INDICATOR, ponto.x, ponto.y, ponto.z, 6, 0.15, 0.15, 0.15, 0.15);
+        level.playSound(null, ponto.x, ponto.y, ponto.z, SoundEvents.PLAYER_ATTACK_CRIT, SoundSource.PLAYERS, 1.3F, 1.2F);
         if (arrow.getOwner() instanceof ServerPlayer dono) {
-            dono.playNotifySound(SoundEvents.ARROW_HIT_PLAYER, SoundSource.PLAYERS, 0.6F, 1.6F);
+            dono.playNotifySound(SoundEvents.ARROW_HIT_PLAYER, SoundSource.PLAYERS, 0.9F, 1.6F);
+            dono.playNotifySound(SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1.0F, 1.8F);
+            PacketDistributor.sendToPlayer(dono, new AcertoPayload());
         }
 
         // Forjonauta Férreo: a cada 3 acertos fica vulnerável pelas costas

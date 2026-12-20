@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.1 — aljava do Archers e acerto mais visível
+
+- **Aljava da Confusão** agora também funciona com as aljavas do **Archers** (ex.: Aljava de Batalha, no slot "Aljava"), e com qualquer outra aljava que use o sistema do Spell Engine. As flechas guardadas nela entram na escolha (ordem: mão secundária, aljava, inventário), e a flecha escolhida sai de dentro da aljava.
+- **Acerto no ponto fraco mais visível:**
+  - Na tela de quem atirou aparece um **X vermelho em volta da mira** e o texto **"PONTO FRACO! +75%"**, que somem em menos de 1 segundo.
+  - No mundo: um clarão no ponto atingido e muito mais partículas de crítico.
+  - Som mais forte para quem atirou (o "ding" de acerto e um toque de ametista).
+
 ## 0.4.0 — Aljava da Confusão
 
 - Novo item: **Aljava da Confusão**, com **slot próprio no Curios** ("Aljava da Confusão").

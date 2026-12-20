@@ -167,6 +167,7 @@ public final class AljavaDaConfusao {
         List<ItemStack> tipos = new ArrayList<>();      // primeira pilha de cada tipo, na ordem do inventário
         List<ItemStack> candidatos = new ArrayList<>();
         candidatos.add(player.getOffhandItem());
+        candidatos.addAll(AljavasDoSpellEngine.flechas(player));   // aljavas do Archers e outras do Spell Engine
         for (int i = 0; i < player.getInventory().getContainerSize(); i++) candidatos.add(player.getInventory().getItem(i));
         for (ItemStack stack : candidatos) {
             if (stack.isEmpty() || !aceita.test(stack)) continue;
@@ -211,6 +212,61 @@ public final class AljavaDaConfusao {
         x *= 0xc4ceb9fe1a85ec53L;
         x ^= (x >>> 33);
         return x;
+    }
+
+    /**
+     * Aljavas do Spell Engine (ex.: Aljava de Batalha do Archers, no slot "Aljava" do Curios).
+     * O Spell Engine procura nelas quando não há flecha na mão e, no disparo, tira de lá o mesmo tipo de flecha.
+     * Aqui só lemos o conteúdo delas, por reflexão (o Spell Engine é obrigatório, mas a API interna pode mudar).
+     */
+    static final class AljavasDoSpellEngine {
+        private static boolean procurou;
+        private static List<?> provedores;
+        private static Method adaptador;
+        private static Method tamanho;
+        private static Method pegar;
+
+        private static boolean carregar() {
+            if (!procurou) {
+                procurou = true;
+                try {
+                    Class<?> compat = Class.forName("net.spell_engine.compat.container.ContainerCompat");
+                    provedores = (List<?>) compat.getField("providers").get(null);
+                    adaptador = compat.getMethod("getContainerComponent", ItemStack.class);
+                    Class<?> adapter = Class.forName("net.spell_engine.compat.container.ContainerCompat$Adapter");
+                    tamanho = adapter.getMethod("size");
+                    pegar = adapter.getMethod("get", int.class);
+                } catch (Throwable e) {
+                    provedores = null;
+                    HabilidadesFragmentadas.LOGGER.debug("[Habilidades Fragmentadas] Aljavas do Spell Engine indisponíveis: {}", e.toString());
+                }
+            }
+            return provedores != null;
+        }
+
+        @SuppressWarnings("unchecked")
+        static List<ItemStack> flechas(Player player) {
+            List<ItemStack> resultado = new ArrayList<>();
+            if (!carregar()) return resultado;
+            try {
+                for (Object provedor : provedores) {
+                    List<ItemStack> recipientes = ((Function<Player, List<ItemStack>>) provedor).apply(player);
+                    if (recipientes == null) continue;
+                    for (ItemStack recipiente : recipientes) {
+                        Object conteudo = adaptador.invoke(null, recipiente);
+                        if (conteudo == null) continue;
+                        int n = (Integer) tamanho.invoke(conteudo);
+                        for (int i = 0; i < n; i++) {
+                            Object item = pegar.invoke(conteudo, i);
+                            if (item instanceof ItemStack stack && !stack.isEmpty()) resultado.add(stack);
+                        }
+                    }
+                }
+            } catch (Throwable e) {
+                HabilidadesFragmentadas.LOGGER.debug("[Habilidades Fragmentadas] Falha ao ler aljava do Spell Engine: {}", e.toString());
+            }
+            return resultado;
+        }
     }
 
     /** Compatibilidade com a aljava do Supplementaries, por reflexão (o Supplementaries é opcional). */

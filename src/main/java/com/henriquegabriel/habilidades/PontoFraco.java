@@ -28,6 +28,9 @@ public final class PontoFraco {
     /** Trocas conhecidas pelo jogo (id do monstro -> contador), vindas do servidor. */
     public static final Map<Integer, Integer> TROCAS_CLIENTE = new ConcurrentHashMap<>();
 
+    /** Hora (ms) do último acerto no ponto fraco deste jogador, para o marcador na tela. */
+    public static volatile long ultimoAcertoCliente;
+
     private PontoFraco() { }
 
     /** Quem mostra ponto fraco: monstros, bosses e monstros de fenda. */

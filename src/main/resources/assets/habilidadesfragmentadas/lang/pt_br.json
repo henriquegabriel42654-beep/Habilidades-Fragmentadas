@@ -59,5 +59,6 @@
   "key.habilidadesfragmentadas.modo_aljava": "Trocar modo da Aljava da Confusão",
   "key.categories.habilidadesfragmentadas": "Habilidades Fragmentadas",
   "curios.identifier.aljava_confusao": "Aljava da Confusão",
-  "curios.modifiers.aljava_confusao": "Quando equipada:"
+  "curios.modifiers.aljava_confusao": "Quando equipada:",
+  "mensagem.habilidadesfragmentadas.ponto_fraco": "PONTO FRACO! +75%"
 }
