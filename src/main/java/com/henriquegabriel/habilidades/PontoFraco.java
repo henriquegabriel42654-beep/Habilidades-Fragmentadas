@@ -1,6 +1,7 @@
 package com.henriquegabriel.habilidades;
 
 import net.minecraft.util.Mth;
+import net.minecraft.world.phys.AABB;
 
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -57,10 +58,16 @@ public final class PontoFraco {
     }
 
     /** Raio do acerto em blocos (bosses: menor, mas cresce com o tamanho do bicho). */
-    /** Margem invisível além da borda da mira: 0,15 bloco até 12 blocos de distância, +0,01 por bloco depois, até 0,3. */
-    public static double tolerancia(double distancia) {
-        return Math.min(0.3, 0.15 + Math.max(0.0, distancia - 12.0) * 0.01);
+    /** Margem invisível além da borda da mira: 0,15 bloco até 12 blocos, +0,01 por bloco depois, até 0,3; +0,2 no tiro perfeito. */
+    public static double tolerancia(double distancia, boolean tiroPerfeito) {
+        double base = Math.min(0.3, 0.15 + Math.max(0.0, distancia - 12.0) * 0.01);
+        return tiroPerfeito ? base + TOLERANCIA_TIRO_PERFEITO : base;
     }
+
+    /** Margem extra quando a flecha sai no tempo perfeito da barra de carga do ReArm (Perfect Shot). */
+    public static final double TOLERANCIA_TIRO_PERFEITO = 0.2;
+    /** Tag das flechas disparadas no tempo perfeito. */
+    public static final String TAG_TIRO_PERFEITO = "habilidadesfragmentadas.tiro_perfeito";
 
     public static double raio(boolean chefe, float largura) {
         // pequeno e com teto: a mira desenhada tem exatamente este raio
@@ -89,9 +96,17 @@ public final class PontoFraco {
         if (comprimento < 1.0E-4) { dx = 0; dz = 1; } else { dx /= comprimento; dz /= comprimento; }
         double direitaX = -dz, direitaZ = dx;
         double meio = largura * 0.5;
-        return new Vec3(pos.x + dx * meio + direitaX * lado,
-                pos.y + altura * alturaRel,
-                pos.z + dz * meio + direitaZ * lado);
+        // Ponto no eixo do corpo (na altura da zona, deslocado para o lado) ...
+        Vec3 dentro = new Vec3(pos.x + direitaX * lado, pos.y + altura * alturaRel, pos.z + direitaZ * lado);
+        // ... levado até a superfície da caixa de acerto, no lugar exato em que a flecha vinda do jogador entra.
+        // Assim a mira nunca fica dentro do mob (antes, olhando na diagonal, ela ficava enterrada no canto da caixa).
+        AABB caixa = new AABB(pos.x - meio, pos.y, pos.z - meio, pos.x + meio, pos.y + altura, pos.z + meio)
+                .inflate(0.05);
+        if (!caixa.contains(olho)) {
+            java.util.Optional<Vec3> entrada = caixa.clip(olho, dentro);
+            if (entrada.isPresent()) return entrada.get();
+        }
+        return new Vec3(dentro.x + dx * (meio + 0.05), dentro.y, dentro.z + dz * (meio + 0.05));
     }
 
     /**

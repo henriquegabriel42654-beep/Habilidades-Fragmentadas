@@ -90,6 +90,8 @@ public final class Monoculo {
         if (event.getLevel().isClientSide() || event.loadedFromDisk()) return;
         if (event.getEntity() instanceof AbstractArrow arrow && arrow.getOwner() instanceof Player player && usando(player)) {
             arrow.addTag(PontoFraco.TAG_FLECHA);
+            // O ReArm só marca a flecha como crítica quando ela sai no tempo perfeito da barra de carga
+            if (arrow.isCritArrow()) arrow.addTag(PontoFraco.TAG_TIRO_PERFEITO);
         }
     }
 
@@ -108,7 +110,8 @@ public final class Monoculo {
                 : hit.getLocation().subtract(direcao.normalize().scale(10));
         // área da mira + tolerância invisível para quase-acertos (cresce um pouco de longe)
         double raio = PontoFraco.raio(chefe, alvo.getBbWidth())
-                + PontoFraco.tolerancia(olho.distanceTo(hit.getLocation()));
+                + PontoFraco.tolerancia(olho.distanceTo(hit.getLocation()),
+                        arrow.getTags().contains(PontoFraco.TAG_TIRO_PERFEITO));
         Vec3 ponto = PontoFraco.posicao(alvo.position(), olho, alvo.getBbWidth(), alvo.getBbHeight(),
                 alvo.getId(), level.getGameTime(), trocas, chefe);
         if (PontoFraco.distanciaDaReta(ponto, hit.getLocation(), direcao) > raio) {

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.8 — tiro perfeito e mira na superfície
+
+- **Tiro perfeito (barra de carga do ReArm):** a flecha que sai no tempo perfeito ganha +0,2 bloco de tolerância no ponto fraco (fica 0,35 a 0,5 além da borda da mira). O tempo perfeito é o do próprio ReArm (Perfect Shot): é quando ele marca a flecha como crítica.
+- **Mira nunca dentro do mob:** a mira agora fica na superfície da caixa de acerto do mob, no lugar exato em que a flecha vinda de você entra. Antes, olhando o mob na diagonal, ela ficava enterrada no canto.
+
 ## 0.4.7 — tolerância para quase-acertos
 
 - **Ponto fraco:** um acerto um pouco fora da borda da mira também conta. A margem é invisível: 0,15 bloco até 12 blocos de distância, crescendo 0,01 por bloco depois disso, até 0,3. A mira na tela continua do mesmo tamanho.
