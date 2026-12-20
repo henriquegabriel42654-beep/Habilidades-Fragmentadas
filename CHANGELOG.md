@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.3.3 — mira das fendas
+## 0.3.4 — mira das fendas
 
 - Trocada a textura da mira do núcleo instável das fendas pela arte nova (Mira-boss.png).
 
