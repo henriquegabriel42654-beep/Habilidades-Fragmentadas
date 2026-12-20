@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1 — mira nova
+
+- Trocada a textura da mira do ponto fraco (Monóculo do Caçador) pela arte nova (Mira-habilidade.png). A mira roxa do núcleo das fendas continua igual.
+
 ## 0.3.0 — Monóculo do Caçador
 
 - Novo item: **Monóculo do Caçador**, com **slot próprio no Curios** ("Monóculo").
