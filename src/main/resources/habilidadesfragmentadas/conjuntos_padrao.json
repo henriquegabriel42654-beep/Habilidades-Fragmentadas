@@ -1,0 +1,2956 @@
+{
+  "versao_padrao": 1,
+  "conjuntos": [
+    {
+      "id": "couro",
+      "nome": "Couro",
+      "pecas": {
+        "cabeca": [
+          "minecraft:leather_helmet"
+        ],
+        "peito": [
+          "minecraft:leather_chestplate"
+        ],
+        "pernas": [
+          "minecraft:leather_leggings"
+        ],
+        "pes": [
+          "minecraft:leather_boots"
+        ]
+      },
+      "descricao": [
+        "+10% de velocidade de movimento"
+      ],
+      "bonus": [
+        {
+          "tipo": "atributo",
+          "atributo": "minecraft:generic.movement_speed",
+          "valor": 0.1,
+          "operacao": "base"
+        }
+      ]
+    },
+    {
+      "id": "cota_de_malha",
+      "nome": "Cota de Malha",
+      "pecas": {
+        "cabeca": [
+          "minecraft:chainmail_helmet"
+        ],
+        "peito": [
+          "minecraft:chainmail_chestplate"
+        ],
+        "pernas": [
+          "minecraft:chainmail_leggings"
+        ],
+        "pes": [
+          "minecraft:chainmail_boots"
+        ]
+      },
+      "descricao": [
+        "-15% de dano de flechas e projéteis"
+      ],
+      "bonus": [
+        {
+          "tipo": "reduzir_dano",
+          "categoria": "projetil",
+          "valor": 0.15
+        }
+      ]
+    },
+    {
+      "id": "cobre",
+      "nome": "Cobre",
+      "pecas": {
+        "cabeca": [
+          "minecraft:copper_helmet"
+        ],
+        "peito": [
+          "minecraft:copper_chestplate"
+        ],
+        "pernas": [
+          "minecraft:copper_leggings"
+        ],
+        "pes": [
+          "minecraft:copper_boots"
+        ]
+      },
+      "descricao": [
+        "Imune a raio"
+      ],
+      "bonus": [
+        {
+          "tipo": "imune",
+          "dano": "raio"
+        }
+      ]
+    },
+    {
+      "id": "ferro",
+      "nome": "Ferro",
+      "pecas": {
+        "cabeca": [
+          "minecraft:iron_helmet"
+        ],
+        "peito": [
+          "minecraft:iron_chestplate"
+        ],
+        "pernas": [
+          "minecraft:iron_leggings"
+        ],
+        "pes": [
+          "minecraft:iron_boots"
+        ]
+      },
+      "descricao": [
+        "+2 de armadura",
+        "+10% de resistência a empurrão"
+      ],
+      "bonus": [
+        {
+          "tipo": "atributo",
+          "atributo": "minecraft:generic.armor",
+          "valor": 2,
+          "operacao": "somar"
+        },
+        {
+          "tipo": "atributo",
+          "atributo": "minecraft:generic.knockback_resistance",
+          "valor": 0.1,
+          "operacao": "somar"
+        }
+      ]
+    },
+    {
+      "id": "ouro",
+      "nome": "Ouro",
+      "pecas": {
+        "cabeca": [
+          "minecraft:golden_helmet"
+        ],
+        "peito": [
+          "minecraft:golden_chestplate"
+        ],
+        "pernas": [
+          "minecraft:golden_leggings"
+        ],
+        "pes": [
+          "minecraft:golden_boots"
+        ]
+      },
+      "descricao": [
+        "+20% de XP ganho"
+      ],
+      "bonus": [
+        {
+          "tipo": "xp",
+          "valor": 0.2
+        }
+      ]
+    },
+    {
+      "id": "diamante",
+      "nome": "Diamante",
+      "pecas": {
+        "cabeca": [
+          "minecraft:diamond_helmet"
+        ],
+        "peito": [
+          "minecraft:diamond_chestplate"
+        ],
+        "pernas": [
+          "minecraft:diamond_leggings"
+        ],
+        "pes": [
+          "minecraft:diamond_boots"
+        ]
+      },
+      "descricao": [
+        "+2 corações",
+        "+1 de tenacidade"
+      ],
+      "bonus": [
+        {
+          "tipo": "atributo",
+          "atributo": "minecraft:generic.max_health",
+          "valor": 4,
+          "operacao": "somar"
+        },
+        {
+          "tipo": "atributo",
+          "atributo": "minecraft:generic.armor_toughness",
+          "valor": 1,
+          "operacao": "somar"
+        }
+      ]
+    },
+    {
+      "id": "netherite",
+      "nome": "Netherite",
+      "pecas": {
+        "cabeca": [
+          "minecraft:netherite_helmet"
+        ],
+        "peito": [
+          "minecraft:netherite_chestplate"
+        ],
+        "pernas": [
+          "minecraft:netherite_leggings"
+        ],
+        "pes": [
+          "minecraft:netherite_boots"
+        ]
+      },
+      "descricao": [
+        "-20% de dano de fogo e de explosão"
+      ],
+      "bonus": [
+        {
+          "tipo": "reduzir_dano",
+          "categoria": "fogo",
+          "valor": 0.2
+        },
+        {
+          "tipo": "reduzir_dano",
+          "categoria": "explosao",
+          "valor": 0.2
+        }
+      ]
+    },
+    {
+      "id": "ignitium",
+      "nome": "Ignitium",
+      "pecas": {
+        "cabeca": [
+          "cataclysm:ignitium_helmet"
+        ],
+        "peito": [
+          "cataclysm:ignitium_chestplate",
+          "cataclysm:ignitium_elytra_chestplate"
+        ],
+        "pernas": [
+          "cataclysm:ignitium_leggings"
+        ],
+        "pes": [
+          "cataclysm:ignitium_boots"
+        ]
+      },
+      "descricao": [
+        "Imune a fogo e lava",
+        "Golpes deixam o alvo pegando fogo por 3 s"
+      ],
+      "bonus": [
+        {
+          "tipo": "imune",
+          "dano": "fogo"
+        },
+        {
+          "tipo": "ao_golpear",
+          "ataque": "corpo_a_corpo",
+          "fogo": 3
+        }
+      ]
+    },
+    {
+      "id": "cursium",
+      "nome": "Cursium",
+      "pecas": {
+        "cabeca": [
+          "cataclysm:cursium_helmet"
+        ],
+        "peito": [
+          "cataclysm:cursium_chestplate"
+        ],
+        "pernas": [
+          "cataclysm:cursium_leggings"
+        ],
+        "pes": [
+          "cataclysm:cursium_boots"
+        ]
+      },
+      "descricao": [
+        "Cada mob que você mata cura 1 coração"
+      ],
+      "bonus": [
+        {
+          "tipo": "cura_ao_matar",
+          "valor": 2
+        }
+      ]
+    },
+    {
+      "id": "artica",
+      "nome": "Ártica",
+      "pecas": {
+        "cabeca": [
+          "twilightforest:arctic_helmet"
+        ],
+        "peito": [
+          "twilightforest:arctic_chestplate"
+        ],
+        "pernas": [
+          "twilightforest:arctic_leggings"
+        ],
+        "pes": [
+          "twilightforest:arctic_boots"
+        ]
+      },
+      "descricao": [
+        "Imune a lentidão e a congelamento"
+      ],
+      "bonus": [
+        {
+          "tipo": "imune_efeito",
+          "efeito": "minecraft:slowness"
+        },
+        {
+          "tipo": "imune",
+          "dano": "congelamento"
+        }
+      ]
+    },
+    {
+      "id": "ignea",
+      "nome": "Ígnea",
+      "pecas": {
+        "cabeca": [
+          "twilightforest:fiery_helmet"
+        ],
+        "peito": [
+          "twilightforest:fiery_chestplate"
+        ],
+        "pernas": [
+          "twilightforest:fiery_leggings"
+        ],
+        "pes": [
+          "twilightforest:fiery_boots"
+        ]
+      },
+      "descricao": [
+        "Imune a fogo"
+      ],
+      "bonus": [
+        {
+          "tipo": "imune",
+          "dano": "fogo"
+        }
+      ]
+    },
+    {
+      "id": "ironwood",
+      "nome": "Ironwood",
+      "pecas": {
+        "cabeca": [
+          "twilightforest:ironwood_helmet"
+        ],
+        "peito": [
+          "twilightforest:ironwood_chestplate"
+        ],
+        "pernas": [
+          "twilightforest:ironwood_leggings"
+        ],
+        "pes": [
+          "twilightforest:ironwood_boots"
+        ]
+      },
+      "descricao": [
+        "+15% de velocidade de mineração"
+      ],
+      "bonus": [
+        {
+          "tipo": "atributo",
+          "atributo": "minecraft:player.block_break_speed",
+          "valor": 0.15,
+          "operacao": "base"
+        }
+      ]
+    },
+    {
+      "id": "steeleaf",
+      "nome": "Steeleaf",
+      "pecas": {
+        "cabeca": [
+          "twilightforest:steeleaf_helmet"
+        ],
+        "peito": [
+          "twilightforest:steeleaf_chestplate"
+        ],
+        "pernas": [
+          "twilightforest:steeleaf_leggings"
+        ],
+        "pes": [
+          "twilightforest:steeleaf_boots"
+        ]
+      },
+      "descricao": [
+        "Cura meio coração a cada 10 s"
+      ],
+      "bonus": [
+        {
+          "tipo": "cura_periodica",
+          "valor": 1,
+          "intervalo": 200
+        }
+      ]
+    },
+    {
+      "id": "knightmetal",
+      "nome": "Knightmetal",
+      "pecas": {
+        "cabeca": [
+          "twilightforest:knightmetal_helmet"
+        ],
+        "peito": [
+          "twilightforest:knightmetal_chestplate"
+        ],
+        "pernas": [
+          "twilightforest:knightmetal_leggings"
+        ],
+        "pes": [
+          "twilightforest:knightmetal_boots"
+        ]
+      },
+      "descricao": [
+        "-20% de dano corpo a corpo recebido"
+      ],
+      "bonus": [
+        {
+          "tipo": "reduzir_dano",
+          "categoria": "corpo_a_corpo",
+          "valor": 0.2
+        }
+      ]
+    },
+    {
+      "id": "yeti",
+      "nome": "Yeti",
+      "pecas": {
+        "cabeca": [
+          "twilightforest:yeti_helmet"
+        ],
+        "peito": [
+          "twilightforest:yeti_chestplate"
+        ],
+        "pernas": [
+          "twilightforest:yeti_leggings"
+        ],
+        "pes": [
+          "twilightforest:yeti_boots"
+        ]
+      },
+      "descricao": [
+        "+2 corações",
+        "Imune a congelamento"
+      ],
+      "bonus": [
+        {
+          "tipo": "atributo",
+          "atributo": "minecraft:generic.max_health",
+          "valor": 4,
+          "operacao": "somar"
+        },
+        {
+          "tipo": "imune",
+          "dano": "congelamento"
+        }
+      ]
+    },
+    {
+      "id": "zanite",
+      "nome": "Zanite",
+      "pecas": {
+        "cabeca": [
+          "aether:zanite_helmet"
+        ],
+        "peito": [
+          "aether:zanite_chestplate"
+        ],
+        "pernas": [
+          "aether:zanite_leggings"
+        ],
+        "pes": [
+          "aether:zanite_boots"
+        ]
+      },
+      "descricao": [
+        "+10% de velocidade de ataque"
+      ],
+      "bonus": [
+        {
+          "tipo": "atributo",
+          "atributo": "minecraft:generic.attack_speed",
+          "valor": 0.1,
+          "operacao": "base"
+        }
+      ]
+    },
+    {
+      "id": "gravitite",
+      "nome": "Gravitite",
+      "pecas": {
+        "cabeca": [
+          "aether:gravitite_helmet"
+        ],
+        "peito": [
+          "aether:gravitite_chestplate"
+        ],
+        "pernas": [
+          "aether:gravitite_leggings"
+        ],
+        "pes": [
+          "aether:gravitite_boots"
+        ]
+      },
+      "descricao": [
+        "Sem dano de queda"
+      ],
+      "bonus": [
+        {
+          "tipo": "imune",
+          "dano": "queda"
+        }
+      ]
+    },
+    {
+      "id": "netuno",
+      "nome": "Netuno",
+      "pecas": {
+        "cabeca": [
+          "aether:neptune_helmet"
+        ],
+        "peito": [
+          "aether:neptune_chestplate"
+        ],
+        "pernas": [
+          "aether:neptune_leggings"
+        ],
+        "pes": [
+          "aether:neptune_boots"
+        ]
+      },
+      "descricao": [
+        "Respira debaixo d'água"
+      ],
+      "bonus": [
+        {
+          "tipo": "efeito_constante",
+          "efeito": "minecraft:water_breathing"
+        }
+      ]
+    },
+    {
+      "id": "fenix",
+      "nome": "Fênix",
+      "pecas": {
+        "cabeca": [
+          "aether:phoenix_helmet"
+        ],
+        "peito": [
+          "aether:phoenix_chestplate"
+        ],
+        "pernas": [
+          "aether:phoenix_leggings"
+        ],
+        "pes": [
+          "aether:phoenix_boots"
+        ]
+      },
+      "descricao": [
+        "Pegando fogo, cura 1 coração a cada 3 s"
+      ],
+      "bonus": [
+        {
+          "tipo": "cura_periodica",
+          "valor": 2,
+          "intervalo": 60,
+          "condicao": "pegando_fogo"
+        }
+      ]
+    },
+    {
+      "id": "valquiria",
+      "nome": "Valquíria",
+      "pecas": {
+        "cabeca": [
+          "aether:valkyrie_helmet"
+        ],
+        "peito": [
+          "aether:valkyrie_chestplate"
+        ],
+        "pernas": [
+          "aether:valkyrie_leggings"
+        ],
+        "pes": [
+          "aether:valkyrie_boots"
+        ]
+      },
+      "descricao": [
+        "+10% de dano corpo a corpo"
+      ],
+      "bonus": [
+        {
+          "tipo": "atributo",
+          "atributo": "minecraft:generic.attack_damage",
+          "valor": 0.1,
+          "operacao": "total"
+        }
+      ]
+    },
+    {
+      "id": "obsidiana_aether",
+      "nome": "Obsidiana",
+      "pecas": {
+        "cabeca": [
+          "aether:obsidian_helmet"
+        ],
+        "peito": [
+          "aether:obsidian_chestplate"
+        ],
+        "pernas": [
+          "aether:obsidian_leggings"
+        ],
+        "pes": [
+          "aether:obsidian_boots"
+        ]
+      },
+      "descricao": [
+        "Imune a empurrão"
+      ],
+      "bonus": [
+        {
+          "tipo": "atributo",
+          "atributo": "minecraft:generic.knockback_resistance",
+          "valor": 1,
+          "operacao": "somar"
+        }
+      ]
+    },
+    {
+      "id": "arqueiro",
+      "nome": "Arqueiro",
+      "pecas": {
+        "cabeca": [
+          "archers:archer_armor_head"
+        ],
+        "peito": [
+          "archers:archer_armor_chest"
+        ],
+        "pernas": [
+          "archers:archer_armor_legs"
+        ],
+        "pes": [
+          "archers:archer_armor_feet"
+        ]
+      },
+      "descricao": [
+        "+10% de velocidade segurando arco ou besta"
+      ],
+      "bonus": [
+        {
+          "tipo": "atributo",
+          "atributo": "minecraft:generic.movement_speed",
+          "valor": 0.1,
+          "operacao": "base",
+          "condicao": "segurando_arco"
+        }
+      ]
+    },
+    {
+      "id": "patrulheiro",
+      "nome": "Patrulheiro",
+      "pecas": {
+        "cabeca": [
+          "archers:ranger_armor_head"
+        ],
+        "peito": [
+          "archers:ranger_armor_chest"
+        ],
+        "pernas": [
+          "archers:ranger_armor_legs"
+        ],
+        "pes": [
+          "archers:ranger_armor_feet"
+        ]
+      },
+      "descricao": [
+        "25% de chance de não gastar a flecha"
+      ],
+      "bonus": [
+        {
+          "tipo": "economizar_flecha",
+          "chance": 0.25
+        }
+      ]
+    },
+    {
+      "id": "patrulheiro_netherite",
+      "nome": "Patrulheiro de Netherite",
+      "pecas": {
+        "cabeca": [
+          "archers:netherite_ranger_armor_head"
+        ],
+        "peito": [
+          "archers:netherite_ranger_armor_chest"
+        ],
+        "pernas": [
+          "archers:netherite_ranger_armor_legs"
+        ],
+        "pes": [
+          "archers:netherite_ranger_armor_feet"
+        ]
+      },
+      "descricao": [
+        "35% de chance de não gastar a flecha",
+        "-20% de dano de fogo"
+      ],
+      "bonus": [
+        {
+          "tipo": "economizar_flecha",
+          "chance": 0.35
+        },
+        {
+          "tipo": "reduzir_dano",
+          "categoria": "fogo",
+          "valor": 0.2
+        }
+      ]
+    },
+    {
+      "id": "cacador_de_recompensas",
+      "nome": "Caçador de Recompensas",
+      "pecas": {
+        "cabeca": [
+          "archers_expansion:bounty_hunter_head"
+        ],
+        "peito": [
+          "archers_expansion:bounty_hunter_chest"
+        ],
+        "pernas": [
+          "archers_expansion:bounty_hunter_legs"
+        ],
+        "pes": [
+          "archers_expansion:bounty_hunter_feet"
+        ]
+      },
+      "descricao": [
+        "Matar com flecha: +20% de XP e mais saque"
+      ],
+      "bonus": [
+        {
+          "tipo": "xp",
+          "valor": 0.2,
+          "condicao": "matar_com_flecha"
+        },
+        {
+          "tipo": "saque",
+          "chance": 0.5,
+          "condicao": "matar_com_flecha"
+        }
+      ]
+    },
+    {
+      "id": "deadeye",
+      "nome": "Deadeye",
+      "pecas": {
+        "cabeca": [
+          "archers_expansion:deadeye_head"
+        ],
+        "peito": [
+          "archers_expansion:deadeye_chest"
+        ],
+        "pernas": [
+          "archers_expansion:deadeye_legs"
+        ],
+        "pes": [
+          "archers_expansion:deadeye_feet"
+        ]
+      },
+      "descricao": [
+        "+0,15 bloco de tolerância no ponto fraco"
+      ],
+      "bonus": [
+        {
+          "tipo": "tolerancia_ponto_fraco",
+          "valor": 0.15
+        }
+      ]
+    },
+    {
+      "id": "deadeye_netherite",
+      "nome": "Deadeye de Netherite",
+      "pecas": {
+        "cabeca": [
+          "archers_expansion:netherite_deadeye_head"
+        ],
+        "peito": [
+          "archers_expansion:netherite_deadeye_chest"
+        ],
+        "pernas": [
+          "archers_expansion:netherite_deadeye_legs"
+        ],
+        "pes": [
+          "archers_expansion:netherite_deadeye_feet"
+        ]
+      },
+      "descricao": [
+        "+0,2 bloco de tolerância no ponto fraco",
+        "-20% de dano de fogo"
+      ],
+      "bonus": [
+        {
+          "tipo": "tolerancia_ponto_fraco",
+          "valor": 0.2
+        },
+        {
+          "tipo": "reduzir_dano",
+          "categoria": "fogo",
+          "valor": 0.2
+        }
+      ]
+    },
+    {
+      "id": "cacador_da_tundra",
+      "nome": "Caçador da Tundra",
+      "pecas": {
+        "cabeca": [
+          "archers_expansion:tundra_hunter_head"
+        ],
+        "peito": [
+          "archers_expansion:tundra_hunter_chest"
+        ],
+        "pernas": [
+          "archers_expansion:tundra_hunter_legs"
+        ],
+        "pes": [
+          "archers_expansion:tundra_hunter_feet"
+        ]
+      },
+      "descricao": [
+        "Flechas deixam o alvo lento por 2 s"
+      ],
+      "bonus": [
+        {
+          "tipo": "ao_golpear",
+          "ataque": "flecha",
+          "efeito": "minecraft:slowness",
+          "duracao": 40
+        }
+      ]
+    },
+    {
+      "id": "cacador_da_tundra_netherite",
+      "nome": "Caçador da Tundra de Netherite",
+      "pecas": {
+        "cabeca": [
+          "archers_expansion:netherite_tundra_hunter_head"
+        ],
+        "peito": [
+          "archers_expansion:netherite_tundra_hunter_chest"
+        ],
+        "pernas": [
+          "archers_expansion:netherite_tundra_hunter_legs"
+        ],
+        "pes": [
+          "archers_expansion:netherite_tundra_hunter_feet"
+        ]
+      },
+      "descricao": [
+        "Flechas deixam o alvo lento por 3 s",
+        "-20% de dano de fogo"
+      ],
+      "bonus": [
+        {
+          "tipo": "ao_golpear",
+          "ataque": "flecha",
+          "efeito": "minecraft:slowness",
+          "duracao": 60
+        },
+        {
+          "tipo": "reduzir_dano",
+          "categoria": "fogo",
+          "valor": 0.2
+        }
+      ]
+    },
+    {
+      "id": "arqueiro_de_guerra",
+      "nome": "Arqueiro de Guerra",
+      "pecas": {
+        "cabeca": [
+          "archers_expansion:war_archer_head"
+        ],
+        "peito": [
+          "archers_expansion:war_archer_chest"
+        ],
+        "pernas": [
+          "archers_expansion:war_archer_legs"
+        ],
+        "pes": [
+          "archers_expansion:war_archer_feet"
+        ]
+      },
+      "descricao": [
+        "+2 corações",
+        "-10% de dano corpo a corpo recebido"
+      ],
+      "bonus": [
+        {
+          "tipo": "atributo",
+          "atributo": "minecraft:generic.max_health",
+          "valor": 4,
+          "operacao": "somar"
+        },
+        {
+          "tipo": "reduzir_dano",
+          "categoria": "corpo_a_corpo",
+          "valor": 0.1
+        }
+      ]
+    },
+    {
+      "id": "arqueiro_de_guerra_netherite",
+      "nome": "Arqueiro de Guerra de Netherite",
+      "pecas": {
+        "cabeca": [
+          "archers_expansion:netherite_war_archer_head"
+        ],
+        "peito": [
+          "archers_expansion:netherite_war_archer_chest"
+        ],
+        "pernas": [
+          "archers_expansion:netherite_war_archer_legs"
+        ],
+        "pes": [
+          "archers_expansion:netherite_war_archer_feet"
+        ]
+      },
+      "descricao": [
+        "+3 corações",
+        "-15% de dano corpo a corpo recebido",
+        "-20% de dano de fogo"
+      ],
+      "bonus": [
+        {
+          "tipo": "atributo",
+          "atributo": "minecraft:generic.max_health",
+          "valor": 6,
+          "operacao": "somar"
+        },
+        {
+          "tipo": "reduzir_dano",
+          "categoria": "corpo_a_corpo",
+          "valor": 0.15
+        },
+        {
+          "tipo": "reduzir_dano",
+          "categoria": "fogo",
+          "valor": 0.2
+        }
+      ]
+    },
+    {
+      "id": "espreitador_polar",
+      "nome": "Espreitador Polar",
+      "pecas": {
+        "cabeca": [
+          "archers_expansion:polar_stalker_head"
+        ],
+        "peito": [
+          "archers_expansion:polar_stalker_chest"
+        ],
+        "pernas": [
+          "archers_expansion:polar_stalker_legs"
+        ],
+        "pes": [
+          "archers_expansion:polar_stalker_feet"
+        ]
+      },
+      "descricao": [
+        "Agachado, mobs a mais de 8 blocos não te veem"
+      ],
+      "bonus": [
+        {
+          "tipo": "furtivo",
+          "distancia": 8
+        }
+      ]
+    },
+    {
+      "id": "sentinela",
+      "nome": "Sentinela",
+      "pecas": {
+        "cabeca": [
+          "archers_expansion:sentinel_archer_head"
+        ],
+        "peito": [
+          "archers_expansion:sentinel_archer_chest"
+        ],
+        "pernas": [
+          "archers_expansion:sentinel_archer_legs"
+        ],
+        "pes": [
+          "archers_expansion:sentinel_archer_feet"
+        ]
+      },
+      "descricao": [
+        "Parado ou agachado: +15% de dano com flechas"
+      ],
+      "bonus": [
+        {
+          "tipo": "dano_extra",
+          "valor": 0.15,
+          "ataque": "flecha",
+          "condicao": "parado_ou_agachado"
+        }
+      ]
+    },
+    {
+      "id": "arquievocador",
+      "nome": "Arquievocador",
+      "pecas": {
+        "cabeca": [
+          "irons_spellbooks:archevoker_helmet"
+        ],
+        "peito": [
+          "irons_spellbooks:archevoker_chestplate"
+        ],
+        "pernas": [
+          "irons_spellbooks:archevoker_leggings"
+        ],
+        "pes": [
+          "irons_spellbooks:archevoker_boots"
+        ]
+      },
+      "descricao": [
+        "+15% de poder de evocação"
+      ],
+      "bonus": [
+        {
+          "tipo": "atributo",
+          "atributo": "irons_spellbooks:evocation_spell_power",
+          "valor": 0.15,
+          "operacao": "base"
+        }
+      ]
+    },
+    {
+      "id": "criomante",
+      "nome": "Criomante",
+      "pecas": {
+        "cabeca": [
+          "irons_spellbooks:cryomancer_helmet"
+        ],
+        "peito": [
+          "irons_spellbooks:cryomancer_chestplate"
+        ],
+        "pernas": [
+          "irons_spellbooks:cryomancer_leggings"
+        ],
+        "pes": [
+          "irons_spellbooks:cryomancer_boots"
+        ]
+      },
+      "descricao": [
+        "+15% de poder de gelo",
+        "Imune a congelamento"
+      ],
+      "bonus": [
+        {
+          "tipo": "atributo",
+          "atributo": "irons_spellbooks:ice_spell_power",
+          "valor": 0.15,
+          "operacao": "base"
+        },
+        {
+          "tipo": "imune",
+          "dano": "congelamento"
+        }
+      ]
+    },
+    {
+      "id": "cultista",
+      "nome": "Cultista",
+      "pecas": {
+        "cabeca": [
+          "irons_spellbooks:cultist_helmet"
+        ],
+        "peito": [
+          "irons_spellbooks:cultist_chestplate"
+        ],
+        "pernas": [
+          "irons_spellbooks:cultist_leggings"
+        ],
+        "pes": [
+          "irons_spellbooks:cultist_boots"
+        ]
+      },
+      "descricao": [
+        "+15% de poder de sangue",
+        "+1 coração"
+      ],
+      "bonus": [
+        {
+          "tipo": "atributo",
+          "atributo": "irons_spellbooks:blood_spell_power",
+          "valor": 0.15,
+          "operacao": "base"
+        },
+        {
+          "tipo": "atributo",
+          "atributo": "minecraft:generic.max_health",
+          "valor": 2,
+          "operacao": "somar"
+        }
+      ]
+    },
+    {
+      "id": "eletromante",
+      "nome": "Eletromante",
+      "pecas": {
+        "cabeca": [
+          "irons_spellbooks:electromancer_helmet"
+        ],
+        "peito": [
+          "irons_spellbooks:electromancer_chestplate"
+        ],
+        "pernas": [
+          "irons_spellbooks:electromancer_leggings"
+        ],
+        "pes": [
+          "irons_spellbooks:electromancer_boots"
+        ]
+      },
+      "descricao": [
+        "+15% de poder de raio",
+        "Imune a raio"
+      ],
+      "bonus": [
+        {
+          "tipo": "atributo",
+          "atributo": "irons_spellbooks:lightning_spell_power",
+          "valor": 0.15,
+          "operacao": "base"
+        },
+        {
+          "tipo": "imune",
+          "dano": "raio"
+        }
+      ]
+    },
+    {
+      "id": "mago_netherite",
+      "nome": "Mago de Netherite",
+      "pecas": {
+        "cabeca": [
+          "irons_spellbooks:netherite_mage_helmet"
+        ],
+        "peito": [
+          "irons_spellbooks:netherite_mage_chestplate"
+        ],
+        "pernas": [
+          "irons_spellbooks:netherite_mage_leggings"
+        ],
+        "pes": [
+          "irons_spellbooks:netherite_mage_boots"
+        ]
+      },
+      "descricao": [
+        "+10% de mana máxima",
+        "-15% de dano de fogo"
+      ],
+      "bonus": [
+        {
+          "tipo": "atributo",
+          "atributo": "irons_spellbooks:max_mana",
+          "valor": 0.1,
+          "operacao": "base"
+        },
+        {
+          "tipo": "reduzir_dano",
+          "categoria": "fogo",
+          "valor": 0.15
+        }
+      ]
+    },
+    {
+      "id": "pestilento",
+      "nome": "Pestilento",
+      "pecas": {
+        "cabeca": [
+          "irons_spellbooks:plagued_helmet"
+        ],
+        "peito": [
+          "irons_spellbooks:plagued_chestplate"
+        ],
+        "pernas": [
+          "irons_spellbooks:plagued_leggings"
+        ],
+        "pes": [
+          "irons_spellbooks:plagued_boots"
+        ]
+      },
+      "descricao": [
+        "+15% de poder de natureza",
+        "Imune a veneno"
+      ],
+      "bonus": [
+        {
+          "tipo": "atributo",
+          "atributo": "irons_spellbooks:nature_spell_power",
+          "valor": 0.15,
+          "operacao": "base"
+        },
+        {
+          "tipo": "imune_efeito",
+          "efeito": "minecraft:poison"
+        }
+      ]
+    },
+    {
+      "id": "sacerdote",
+      "nome": "Sacerdote",
+      "pecas": {
+        "cabeca": [
+          "irons_spellbooks:priest_helmet"
+        ],
+        "peito": [
+          "irons_spellbooks:priest_chestplate"
+        ],
+        "pernas": [
+          "irons_spellbooks:priest_leggings"
+        ],
+        "pes": [
+          "irons_spellbooks:priest_boots"
+        ]
+      },
+      "descricao": [
+        "+15% de poder sagrado",
+        "+20% de cura recebida"
+      ],
+      "bonus": [
+        {
+          "tipo": "atributo",
+          "atributo": "irons_spellbooks:holy_spell_power",
+          "valor": 0.15,
+          "operacao": "base"
+        },
+        {
+          "tipo": "cura_recebida",
+          "valor": 0.2
+        }
+      ]
+    },
+    {
+      "id": "abobora",
+      "nome": "Abóbora",
+      "pecas": {
+        "cabeca": [
+          "irons_spellbooks:pumpkin_helmet"
+        ],
+        "peito": [
+          "irons_spellbooks:pumpkin_chestplate"
+        ],
+        "pernas": [
+          "irons_spellbooks:pumpkin_leggings"
+        ],
+        "pes": [
+          "irons_spellbooks:pumpkin_boots"
+        ]
+      },
+      "descricao": [
+        "+15% de poder de Ender",
+        "Endermen não se irritam com o seu olhar"
+      ],
+      "bonus": [
+        {
+          "tipo": "atributo",
+          "atributo": "irons_spellbooks:ender_spell_power",
+          "valor": 0.15,
+          "operacao": "base"
+        },
+        {
+          "tipo": "ignorado_por",
+          "entidades": [
+            "minecraft:enderman"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "piromante",
+      "nome": "Piromante",
+      "pecas": {
+        "cabeca": [
+          "irons_spellbooks:pyromancer_helmet"
+        ],
+        "peito": [
+          "irons_spellbooks:pyromancer_chestplate"
+        ],
+        "pernas": [
+          "irons_spellbooks:pyromancer_leggings"
+        ],
+        "pes": [
+          "irons_spellbooks:pyromancer_boots"
+        ]
+      },
+      "descricao": [
+        "+15% de poder de fogo",
+        "Imune a fogo"
+      ],
+      "bonus": [
+        {
+          "tipo": "atributo",
+          "atributo": "irons_spellbooks:fire_spell_power",
+          "valor": 0.15,
+          "operacao": "base"
+        },
+        {
+          "tipo": "imune",
+          "dano": "fogo"
+        }
+      ]
+    },
+    {
+      "id": "andarilho_das_sombras",
+      "nome": "Andarilho das Sombras",
+      "pecas": {
+        "cabeca": [
+          "irons_spellbooks:shadowwalker_helmet"
+        ],
+        "peito": [
+          "irons_spellbooks:shadowwalker_chestplate"
+        ],
+        "pernas": [
+          "irons_spellbooks:shadowwalker_leggings"
+        ],
+        "pes": [
+          "irons_spellbooks:shadowwalker_boots"
+        ]
+      },
+      "descricao": [
+        "-15% de tempo de recarga dos feitiços"
+      ],
+      "bonus": [
+        {
+          "tipo": "atributo",
+          "atributo": "irons_spellbooks:cooldown_reduction",
+          "valor": 0.15,
+          "operacao": "somar"
+        }
+      ]
+    },
+    {
+      "id": "mago_andarilho",
+      "nome": "Mago Andarilho",
+      "pecas": {
+        "cabeca": [
+          "irons_spellbooks:wandering_magician_helmet"
+        ],
+        "peito": [
+          "irons_spellbooks:wandering_magician_chestplate"
+        ],
+        "pernas": [
+          "irons_spellbooks:wandering_magician_leggings"
+        ],
+        "pes": [
+          "irons_spellbooks:wandering_magician_boots"
+        ]
+      },
+      "descricao": [
+        "+15% de regeneração de mana"
+      ],
+      "bonus": [
+        {
+          "tipo": "atributo",
+          "atributo": "irons_spellbooks:mana_regen",
+          "valor": 0.15,
+          "operacao": "base"
+        }
+      ]
+    },
+    {
+      "id": "feiticeiro",
+      "nome": "Feiticeiro",
+      "pecas": {
+        "cabeca": [
+          "irons_spellbooks:wizard_helmet"
+        ],
+        "peito": [
+          "irons_spellbooks:wizard_chestplate"
+        ],
+        "pernas": [
+          "irons_spellbooks:wizard_leggings"
+        ],
+        "pes": [
+          "irons_spellbooks:wizard_boots"
+        ]
+      },
+      "descricao": [
+        "+10% de mana máxima",
+        "-10% de recarga dos feitiços"
+      ],
+      "bonus": [
+        {
+          "tipo": "atributo",
+          "atributo": "irons_spellbooks:max_mana",
+          "valor": 0.1,
+          "operacao": "base"
+        },
+        {
+          "tipo": "atributo",
+          "atributo": "irons_spellbooks:cooldown_reduction",
+          "valor": 0.1,
+          "operacao": "somar"
+        }
+      ]
+    },
+    {
+      "id": "ars_ar",
+      "nome": "Elemental do Ar",
+      "pecas": {
+        "cabeca": [
+          "ars_elemental:air_hat",
+          "ars_elemental:air_hood",
+          "ars_elemental:air_helmet"
+        ],
+        "peito": [
+          "ars_elemental:air_robes",
+          "ars_elemental:air_chestplate"
+        ],
+        "pernas": [
+          "ars_elemental:air_pants",
+          "ars_elemental:air_leggings"
+        ],
+        "pes": [
+          "ars_elemental:air_shoes",
+          "ars_elemental:air_boots"
+        ]
+      },
+      "descricao": [
+        "Sem dano de queda",
+        "+10% de velocidade"
+      ],
+      "bonus": [
+        {
+          "tipo": "imune",
+          "dano": "queda"
+        },
+        {
+          "tipo": "atributo",
+          "atributo": "minecraft:generic.movement_speed",
+          "valor": 0.1,
+          "operacao": "base"
+        }
+      ]
+    },
+    {
+      "id": "ars_agua",
+      "nome": "Elemental da Água",
+      "pecas": {
+        "cabeca": [
+          "ars_elemental:aqua_hat",
+          "ars_elemental:aqua_hood",
+          "ars_elemental:aqua_helmet"
+        ],
+        "peito": [
+          "ars_elemental:aqua_robes",
+          "ars_elemental:aqua_chestplate"
+        ],
+        "pernas": [
+          "ars_elemental:aqua_pants",
+          "ars_elemental:aqua_leggings"
+        ],
+        "pes": [
+          "ars_elemental:aqua_shoes",
+          "ars_elemental:aqua_boots"
+        ]
+      },
+      "descricao": [
+        "Respira debaixo d'água",
+        "Nada mais rápido"
+      ],
+      "bonus": [
+        {
+          "tipo": "efeito_constante",
+          "efeito": "minecraft:water_breathing"
+        },
+        {
+          "tipo": "atributo",
+          "atributo": "neoforge:swim_speed",
+          "valor": 0.3,
+          "operacao": "base"
+        }
+      ]
+    },
+    {
+      "id": "ars_terra",
+      "nome": "Elemental da Terra",
+      "pecas": {
+        "cabeca": [
+          "ars_elemental:earth_hat",
+          "ars_elemental:earth_hood",
+          "ars_elemental:earth_helmet"
+        ],
+        "peito": [
+          "ars_elemental:earth_robes",
+          "ars_elemental:earth_chestplate"
+        ],
+        "pernas": [
+          "ars_elemental:earth_pants",
+          "ars_elemental:earth_leggings"
+        ],
+        "pes": [
+          "ars_elemental:earth_shoes",
+          "ars_elemental:earth_boots"
+        ]
+      },
+      "descricao": [
+        "Imune a empurrão",
+        "+2 de armadura"
+      ],
+      "bonus": [
+        {
+          "tipo": "atributo",
+          "atributo": "minecraft:generic.knockback_resistance",
+          "valor": 1,
+          "operacao": "somar"
+        },
+        {
+          "tipo": "atributo",
+          "atributo": "minecraft:generic.armor",
+          "valor": 2,
+          "operacao": "somar"
+        }
+      ]
+    },
+    {
+      "id": "ars_fogo",
+      "nome": "Elemental do Fogo",
+      "pecas": {
+        "cabeca": [
+          "ars_elemental:fire_hat",
+          "ars_elemental:fire_hood",
+          "ars_elemental:fire_helmet"
+        ],
+        "peito": [
+          "ars_elemental:fire_robes",
+          "ars_elemental:fire_chestplate"
+        ],
+        "pernas": [
+          "ars_elemental:fire_pants",
+          "ars_elemental:fire_leggings"
+        ],
+        "pes": [
+          "ars_elemental:fire_shoes",
+          "ars_elemental:fire_boots"
+        ]
+      },
+      "descricao": [
+        "Imune a fogo"
+      ],
+      "bonus": [
+        {
+          "tipo": "imune",
+          "dano": "fogo"
+        }
+      ]
+    },
+    {
+      "id": "cavaleiro_sangue",
+      "nome": "Cavaleiro de Sangue",
+      "pecas": {
+        "cabeca": [
+          "crystal_chronicles:blood_knight_helmet"
+        ],
+        "peito": [
+          "crystal_chronicles:blood_knight_chestplate"
+        ],
+        "pernas": [
+          "crystal_chronicles:blood_knight_leggings"
+        ],
+        "pes": [
+          "crystal_chronicles:blood_knight_boots"
+        ]
+      },
+      "descricao": [
+        "Cura 10% do dano corpo a corpo que você causa"
+      ],
+      "bonus": [
+        {
+          "tipo": "roubo_de_vida",
+          "valor": 0.1
+        }
+      ]
+    },
+    {
+      "id": "mago_do_ender",
+      "nome": "Mago do Ender",
+      "pecas": {
+        "cabeca": [
+          "crystal_chronicles:ender_mage_helmet"
+        ],
+        "peito": [
+          "crystal_chronicles:ender_mage_chestplate"
+        ],
+        "pernas": [
+          "crystal_chronicles:ender_mage_leggings"
+        ],
+        "pes": [
+          "crystal_chronicles:ender_mage_boots"
+        ]
+      },
+      "descricao": [
+        "+15% de regeneração de mana"
+      ],
+      "bonus": [
+        {
+          "tipo": "atributo",
+          "atributo": "irons_spellbooks:mana_regen",
+          "valor": 0.15,
+          "operacao": "base"
+        }
+      ]
+    },
+    {
+      "id": "cavaleiro_evocacao",
+      "nome": "Cavaleiro da Evocação",
+      "pecas": {
+        "cabeca": [
+          "crystal_chronicles:evocation_knight_helmet"
+        ],
+        "peito": [
+          "crystal_chronicles:evocation_knight_chestplate"
+        ],
+        "pernas": [
+          "crystal_chronicles:evocation_knight_leggings"
+        ],
+        "pes": [
+          "crystal_chronicles:evocation_knight_boots"
+        ]
+      },
+      "descricao": [
+        "+15% de poder de evocação"
+      ],
+      "bonus": [
+        {
+          "tipo": "atributo",
+          "atributo": "irons_spellbooks:evocation_spell_power",
+          "valor": 0.15,
+          "operacao": "base"
+        }
+      ]
+    },
+    {
+      "id": "cavaleiro_fogo",
+      "nome": "Cavaleiro do Fogo",
+      "pecas": {
+        "cabeca": [
+          "crystal_chronicles:fire_knight_helmet"
+        ],
+        "peito": [
+          "crystal_chronicles:fire_knight_chestplate"
+        ],
+        "pernas": [
+          "crystal_chronicles:fire_knight_leggings"
+        ],
+        "pes": [
+          "crystal_chronicles:fire_knight_boots"
+        ]
+      },
+      "descricao": [
+        "Imune a fogo",
+        "+10% de dano em alvos pegando fogo"
+      ],
+      "bonus": [
+        {
+          "tipo": "imune",
+          "dano": "fogo"
+        },
+        {
+          "tipo": "dano_extra",
+          "valor": 0.1,
+          "ataque": "qualquer",
+          "alvo": "pegando_fogo"
+        }
+      ]
+    },
+    {
+      "id": "cavaleiro_sagrado",
+      "nome": "Cavaleiro Sagrado",
+      "pecas": {
+        "cabeca": [
+          "crystal_chronicles:holy_knight_helmet"
+        ],
+        "peito": [
+          "crystal_chronicles:holy_knight_chestplate"
+        ],
+        "pernas": [
+          "crystal_chronicles:holy_knight_leggings"
+        ],
+        "pes": [
+          "crystal_chronicles:holy_knight_boots"
+        ]
+      },
+      "descricao": [
+        "+25% de dano contra mortos-vivos"
+      ],
+      "bonus": [
+        {
+          "tipo": "dano_extra",
+          "valor": 0.25,
+          "ataque": "qualquer",
+          "alvo": "morto_vivo"
+        }
+      ]
+    },
+    {
+      "id": "cavaleiro_gelo",
+      "nome": "Cavaleiro do Gelo",
+      "pecas": {
+        "cabeca": [
+          "crystal_chronicles:ice_knight_helmet"
+        ],
+        "peito": [
+          "crystal_chronicles:ice_knight_chestplate"
+        ],
+        "pernas": [
+          "crystal_chronicles:ice_knight_leggings"
+        ],
+        "pes": [
+          "crystal_chronicles:ice_knight_boots"
+        ]
+      },
+      "descricao": [
+        "Golpes deixam o alvo lento por 2 s"
+      ],
+      "bonus": [
+        {
+          "tipo": "ao_golpear",
+          "ataque": "corpo_a_corpo",
+          "efeito": "minecraft:slowness",
+          "duracao": 40
+        }
+      ]
+    },
+    {
+      "id": "cavaleiro_raio",
+      "nome": "Cavaleiro do Raio",
+      "pecas": {
+        "cabeca": [
+          "crystal_chronicles:lightning_knight_helmet"
+        ],
+        "peito": [
+          "crystal_chronicles:lightning_knight_chestplate"
+        ],
+        "pernas": [
+          "crystal_chronicles:lightning_knight_leggings"
+        ],
+        "pes": [
+          "crystal_chronicles:lightning_knight_boots"
+        ]
+      },
+      "descricao": [
+        "10% de chance de raio no alvo ao golpear"
+      ],
+      "bonus": [
+        {
+          "tipo": "ao_golpear",
+          "ataque": "corpo_a_corpo",
+          "raio": 0.1
+        }
+      ]
+    },
+    {
+      "id": "cavaleiro_natureza",
+      "nome": "Cavaleiro da Natureza",
+      "pecas": {
+        "cabeca": [
+          "crystal_chronicles:nature_knight_helmet"
+        ],
+        "peito": [
+          "crystal_chronicles:nature_knight_chestplate"
+        ],
+        "pernas": [
+          "crystal_chronicles:nature_knight_leggings"
+        ],
+        "pes": [
+          "crystal_chronicles:nature_knight_boots"
+        ]
+      },
+      "descricao": [
+        "Imune a veneno",
+        "Cura meio coração a cada 8 s"
+      ],
+      "bonus": [
+        {
+          "tipo": "imune_efeito",
+          "efeito": "minecraft:poison"
+        },
+        {
+          "tipo": "cura_periodica",
+          "valor": 1,
+          "intervalo": 160
+        }
+      ]
+    },
+    {
+      "id": "cavaleiro_prismatico",
+      "nome": "Cavaleiro Prismático",
+      "pecas": {
+        "cabeca": [
+          "crystal_chronicles:prismatic_knight_helmet"
+        ],
+        "peito": [
+          "crystal_chronicles:prismatic_knight_chestplate"
+        ],
+        "pernas": [
+          "crystal_chronicles:prismatic_knight_leggings"
+        ],
+        "pes": [
+          "crystal_chronicles:prismatic_knight_boots"
+        ]
+      },
+      "descricao": [
+        "+1 coração",
+        "+5% de dano",
+        "+5% de velocidade"
+      ],
+      "bonus": [
+        {
+          "tipo": "atributo",
+          "atributo": "minecraft:generic.max_health",
+          "valor": 2,
+          "operacao": "somar"
+        },
+        {
+          "tipo": "atributo",
+          "atributo": "minecraft:generic.attack_damage",
+          "valor": 0.05,
+          "operacao": "total"
+        },
+        {
+          "tipo": "atributo",
+          "atributo": "minecraft:generic.movement_speed",
+          "valor": 0.05,
+          "operacao": "base"
+        }
+      ]
+    },
+    {
+      "id": "draco_arcanus",
+      "nome": "Draco Arcanus",
+      "pecas": {
+        "cabeca": [
+          "forbidden_arcanus:draco_arcanus_helmet"
+        ],
+        "peito": [
+          "forbidden_arcanus:draco_arcanus_chestplate"
+        ],
+        "pernas": [
+          "forbidden_arcanus:draco_arcanus_leggings"
+        ],
+        "pes": [
+          "forbidden_arcanus:draco_arcanus_boots"
+        ]
+      },
+      "descricao": [
+        "Imune a fogo",
+        "+2 corações"
+      ],
+      "bonus": [
+        {
+          "tipo": "imune",
+          "dano": "fogo"
+        },
+        {
+          "tipo": "atributo",
+          "atributo": "minecraft:generic.max_health",
+          "valor": 4,
+          "operacao": "somar"
+        }
+      ]
+    },
+    {
+      "id": "mortem",
+      "nome": "Mortem",
+      "pecas": {
+        "cabeca": [
+          "forbidden_arcanus:mortem_helmet"
+        ],
+        "peito": [
+          "forbidden_arcanus:mortem_chestplate"
+        ],
+        "pernas": [
+          "forbidden_arcanus:mortem_leggings"
+        ],
+        "pes": [
+          "forbidden_arcanus:mortem_boots"
+        ]
+      },
+      "descricao": [
+        "-20% de dano de mortos-vivos"
+      ],
+      "bonus": [
+        {
+          "tipo": "reduzir_dano",
+          "categoria": "qualquer",
+          "valor": 0.2,
+          "fonte": "morto_vivo"
+        }
+      ]
+    },
+    {
+      "id": "tyr",
+      "nome": "Tyr",
+      "pecas": {
+        "cabeca": [
+          "forbidden_arcanus:tyr_helmet"
+        ],
+        "peito": [
+          "forbidden_arcanus:tyr_chestplate"
+        ],
+        "pernas": [
+          "forbidden_arcanus:tyr_leggings"
+        ],
+        "pes": [
+          "forbidden_arcanus:tyr_boots"
+        ]
+      },
+      "descricao": [
+        "+20% de resistência a empurrão",
+        "+1 de tenacidade"
+      ],
+      "bonus": [
+        {
+          "tipo": "atributo",
+          "atributo": "minecraft:generic.knockback_resistance",
+          "valor": 0.2,
+          "operacao": "somar"
+        },
+        {
+          "tipo": "atributo",
+          "atributo": "minecraft:generic.armor_toughness",
+          "valor": 1,
+          "operacao": "somar"
+        }
+      ]
+    },
+    {
+      "id": "escamas_dragao_fogo",
+      "nome": "Escamas de Dragão de Fogo",
+      "pecas": {
+        "cabeca": [
+          "iceandfire:armor_red_helmet",
+          "iceandfire:armor_green_helmet",
+          "iceandfire:armor_bronze_helmet",
+          "iceandfire:armor_gray_helmet"
+        ],
+        "peito": [
+          "iceandfire:armor_red_chestplate",
+          "iceandfire:armor_green_chestplate",
+          "iceandfire:armor_bronze_chestplate",
+          "iceandfire:armor_gray_chestplate"
+        ],
+        "pernas": [
+          "iceandfire:armor_red_leggings",
+          "iceandfire:armor_green_leggings",
+          "iceandfire:armor_bronze_leggings",
+          "iceandfire:armor_gray_leggings"
+        ],
+        "pes": [
+          "iceandfire:armor_red_boots",
+          "iceandfire:armor_green_boots",
+          "iceandfire:armor_bronze_boots",
+          "iceandfire:armor_gray_boots"
+        ]
+      },
+      "descricao": [
+        "Imune a fogo",
+        "-20% de dano de dragões de fogo"
+      ],
+      "bonus": [
+        {
+          "tipo": "imune",
+          "dano": "fogo"
+        },
+        {
+          "tipo": "reduzir_dano",
+          "categoria": "qualquer",
+          "valor": 0.2,
+          "entidades": [
+            "iceandfire:fire_dragon"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "escamas_dragao_gelo",
+      "nome": "Escamas de Dragão de Gelo",
+      "pecas": {
+        "cabeca": [
+          "iceandfire:armor_blue_helmet",
+          "iceandfire:armor_white_helmet",
+          "iceandfire:armor_sapphire_helmet",
+          "iceandfire:armor_silver_helmet"
+        ],
+        "peito": [
+          "iceandfire:armor_blue_chestplate",
+          "iceandfire:armor_white_chestplate",
+          "iceandfire:armor_sapphire_chestplate",
+          "iceandfire:armor_silver_chestplate"
+        ],
+        "pernas": [
+          "iceandfire:armor_blue_leggings",
+          "iceandfire:armor_white_leggings",
+          "iceandfire:armor_sapphire_leggings",
+          "iceandfire:armor_silver_leggings"
+        ],
+        "pes": [
+          "iceandfire:armor_blue_boots",
+          "iceandfire:armor_white_boots",
+          "iceandfire:armor_sapphire_boots",
+          "iceandfire:armor_silver_boots"
+        ]
+      },
+      "descricao": [
+        "Imune a congelamento",
+        "-20% de dano de dragões de gelo"
+      ],
+      "bonus": [
+        {
+          "tipo": "imune",
+          "dano": "congelamento"
+        },
+        {
+          "tipo": "reduzir_dano",
+          "categoria": "qualquer",
+          "valor": 0.2,
+          "entidades": [
+            "iceandfire:ice_dragon"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "escamas_dragao_raio",
+      "nome": "Escamas de Dragão de Raio",
+      "pecas": {
+        "cabeca": [
+          "iceandfire:armor_electric_helmet",
+          "iceandfire:armor_amethyst_helmet",
+          "iceandfire:armor_copper_helmet",
+          "iceandfire:armor_black_helmet"
+        ],
+        "peito": [
+          "iceandfire:armor_electric_chestplate",
+          "iceandfire:armor_amethyst_chestplate",
+          "iceandfire:armor_copper_chestplate",
+          "iceandfire:armor_black_chestplate"
+        ],
+        "pernas": [
+          "iceandfire:armor_electric_leggings",
+          "iceandfire:armor_amethyst_leggings",
+          "iceandfire:armor_copper_leggings",
+          "iceandfire:armor_black_leggings"
+        ],
+        "pes": [
+          "iceandfire:armor_electric_boots",
+          "iceandfire:armor_amethyst_boots",
+          "iceandfire:armor_copper_boots",
+          "iceandfire:armor_black_boots"
+        ]
+      },
+      "descricao": [
+        "Imune a raio",
+        "-20% de dano de dragões de raio"
+      ],
+      "bonus": [
+        {
+          "tipo": "imune",
+          "dano": "raio"
+        },
+        {
+          "tipo": "reduzir_dano",
+          "categoria": "qualquer",
+          "valor": 0.2,
+          "entidades": [
+            "iceandfire:lightning_dragon"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aco_dragao_fogo",
+      "nome": "Aço de Dragão de Fogo",
+      "pecas": {
+        "cabeca": [
+          "iceandfire:dragonsteel_fire_helmet"
+        ],
+        "peito": [
+          "iceandfire:dragonsteel_fire_chestplate"
+        ],
+        "pernas": [
+          "iceandfire:dragonsteel_fire_leggings"
+        ],
+        "pes": [
+          "iceandfire:dragonsteel_fire_boots"
+        ]
+      },
+      "descricao": [
+        "+2 corações",
+        "Imune a fogo",
+        "Golpes deixam o alvo pegando fogo por 4 s"
+      ],
+      "bonus": [
+        {
+          "tipo": "atributo",
+          "atributo": "minecraft:generic.max_health",
+          "valor": 4,
+          "operacao": "somar"
+        },
+        {
+          "tipo": "imune",
+          "dano": "fogo"
+        },
+        {
+          "tipo": "ao_golpear",
+          "ataque": "corpo_a_corpo",
+          "fogo": 4
+        }
+      ]
+    },
+    {
+      "id": "aco_dragao_gelo",
+      "nome": "Aço de Dragão de Gelo",
+      "pecas": {
+        "cabeca": [
+          "iceandfire:dragonsteel_ice_helmet"
+        ],
+        "peito": [
+          "iceandfire:dragonsteel_ice_chestplate"
+        ],
+        "pernas": [
+          "iceandfire:dragonsteel_ice_leggings"
+        ],
+        "pes": [
+          "iceandfire:dragonsteel_ice_boots"
+        ]
+      },
+      "descricao": [
+        "+2 corações",
+        "Imune a congelamento",
+        "Golpes deixam o alvo lento por 3 s"
+      ],
+      "bonus": [
+        {
+          "tipo": "atributo",
+          "atributo": "minecraft:generic.max_health",
+          "valor": 4,
+          "operacao": "somar"
+        },
+        {
+          "tipo": "imune",
+          "dano": "congelamento"
+        },
+        {
+          "tipo": "ao_golpear",
+          "ataque": "corpo_a_corpo",
+          "efeito": "minecraft:slowness",
+          "duracao": 60
+        }
+      ]
+    },
+    {
+      "id": "aco_dragao_raio",
+      "nome": "Aço de Dragão de Raio",
+      "pecas": {
+        "cabeca": [
+          "iceandfire:dragonsteel_lightning_helmet"
+        ],
+        "peito": [
+          "iceandfire:dragonsteel_lightning_chestplate"
+        ],
+        "pernas": [
+          "iceandfire:dragonsteel_lightning_leggings"
+        ],
+        "pes": [
+          "iceandfire:dragonsteel_lightning_boots"
+        ]
+      },
+      "descricao": [
+        "+2 corações",
+        "Imune a raio",
+        "15% de chance de raio no alvo ao golpear"
+      ],
+      "bonus": [
+        {
+          "tipo": "atributo",
+          "atributo": "minecraft:generic.max_health",
+          "valor": 4,
+          "operacao": "somar"
+        },
+        {
+          "tipo": "imune",
+          "dano": "raio"
+        },
+        {
+          "tipo": "ao_golpear",
+          "ataque": "corpo_a_corpo",
+          "raio": 0.15
+        }
+      ]
+    },
+    {
+      "id": "serpente_marinha",
+      "nome": "Guardião da Maré",
+      "pecas": {
+        "cabeca": [
+          "iceandfire:tide_blue_helmet",
+          "iceandfire:tide_bronze_helmet",
+          "iceandfire:tide_deepblue_helmet",
+          "iceandfire:tide_green_helmet",
+          "iceandfire:tide_purple_helmet",
+          "iceandfire:tide_red_helmet",
+          "iceandfire:tide_teal_helmet"
+        ],
+        "peito": [
+          "iceandfire:tide_blue_chestplate",
+          "iceandfire:tide_bronze_chestplate",
+          "iceandfire:tide_deepblue_chestplate",
+          "iceandfire:tide_green_chestplate",
+          "iceandfire:tide_purple_chestplate",
+          "iceandfire:tide_red_chestplate",
+          "iceandfire:tide_teal_chestplate"
+        ],
+        "pernas": [
+          "iceandfire:tide_blue_leggings",
+          "iceandfire:tide_bronze_leggings",
+          "iceandfire:tide_deepblue_leggings",
+          "iceandfire:tide_green_leggings",
+          "iceandfire:tide_purple_leggings",
+          "iceandfire:tide_red_leggings",
+          "iceandfire:tide_teal_leggings"
+        ],
+        "pes": [
+          "iceandfire:tide_blue_boots",
+          "iceandfire:tide_bronze_boots",
+          "iceandfire:tide_deepblue_boots",
+          "iceandfire:tide_green_boots",
+          "iceandfire:tide_purple_boots",
+          "iceandfire:tide_red_boots",
+          "iceandfire:tide_teal_boots"
+        ]
+      },
+      "descricao": [
+        "Nada 30% mais rápido",
+        "+15% de dano dentro da água"
+      ],
+      "bonus": [
+        {
+          "tipo": "atributo",
+          "atributo": "neoforge:swim_speed",
+          "valor": 0.3,
+          "operacao": "base"
+        },
+        {
+          "tipo": "dano_extra",
+          "valor": 0.15,
+          "ataque": "qualquer",
+          "condicao": "na_agua"
+        }
+      ]
+    },
+    {
+      "id": "prata_iaf",
+      "nome": "Prata",
+      "pecas": {
+        "cabeca": [
+          "iceandfire:armor_silver_metal_helmet"
+        ],
+        "peito": [
+          "iceandfire:armor_silver_metal_chestplate"
+        ],
+        "pernas": [
+          "iceandfire:armor_silver_metal_leggings"
+        ],
+        "pes": [
+          "iceandfire:armor_silver_metal_boots"
+        ]
+      },
+      "descricao": [
+        "+20% de dano contra mortos-vivos"
+      ],
+      "bonus": [
+        {
+          "tipo": "dano_extra",
+          "valor": 0.2,
+          "ataque": "qualquer",
+          "alvo": "morto_vivo"
+        }
+      ]
+    },
+    {
+      "id": "cobre_iaf",
+      "nome": "Cobre",
+      "pecas": {
+        "cabeca": [
+          "iceandfire:armor_copper_metal_helmet"
+        ],
+        "peito": [
+          "iceandfire:armor_copper_metal_chestplate"
+        ],
+        "pernas": [
+          "iceandfire:armor_copper_metal_leggings"
+        ],
+        "pes": [
+          "iceandfire:armor_copper_metal_boots"
+        ]
+      },
+      "descricao": [
+        "Imune a raio"
+      ],
+      "bonus": [
+        {
+          "tipo": "imune",
+          "dano": "raio"
+        }
+      ]
+    },
+    {
+      "id": "verme_da_morte",
+      "nome": "Verme da Morte",
+      "pecas": {
+        "cabeca": [
+          "iceandfire:deathworm_yellow_helmet",
+          "iceandfire:deathworm_white_helmet",
+          "iceandfire:deathworm_red_helmet"
+        ],
+        "peito": [
+          "iceandfire:deathworm_yellow_chestplate",
+          "iceandfire:deathworm_white_chestplate",
+          "iceandfire:deathworm_red_chestplate"
+        ],
+        "pernas": [
+          "iceandfire:deathworm_yellow_leggings",
+          "iceandfire:deathworm_white_leggings",
+          "iceandfire:deathworm_red_leggings"
+        ],
+        "pes": [
+          "iceandfire:deathworm_yellow_boots",
+          "iceandfire:deathworm_white_boots",
+          "iceandfire:deathworm_red_boots"
+        ]
+      },
+      "descricao": [
+        "+15% de velocidade na areia",
+        "Imune a sufocar dentro de blocos"
+      ],
+      "bonus": [
+        {
+          "tipo": "atributo",
+          "atributo": "minecraft:generic.movement_speed",
+          "valor": 0.15,
+          "operacao": "base",
+          "condicao": "na_areia"
+        },
+        {
+          "tipo": "imune",
+          "dano": "sufocar"
+        }
+      ]
+    },
+    {
+      "id": "troll_floresta",
+      "nome": "Troll da Floresta",
+      "pecas": {
+        "cabeca": [
+          "iceandfire:forest_troll_leather_helmet"
+        ],
+        "peito": [
+          "iceandfire:forest_troll_leather_chestplate"
+        ],
+        "pernas": [
+          "iceandfire:forest_troll_leather_leggings"
+        ],
+        "pes": [
+          "iceandfire:forest_troll_leather_boots"
+        ]
+      },
+      "descricao": [
+        "+2 corações"
+      ],
+      "bonus": [
+        {
+          "tipo": "atributo",
+          "atributo": "minecraft:generic.max_health",
+          "valor": 4,
+          "operacao": "somar"
+        }
+      ]
+    },
+    {
+      "id": "troll_gelo",
+      "nome": "Troll do Gelo",
+      "pecas": {
+        "cabeca": [
+          "iceandfire:frost_troll_leather_helmet"
+        ],
+        "peito": [
+          "iceandfire:frost_troll_leather_chestplate"
+        ],
+        "pernas": [
+          "iceandfire:frost_troll_leather_leggings"
+        ],
+        "pes": [
+          "iceandfire:frost_troll_leather_boots"
+        ]
+      },
+      "descricao": [
+        "Imune a congelamento",
+        "+2 de armadura"
+      ],
+      "bonus": [
+        {
+          "tipo": "imune",
+          "dano": "congelamento"
+        },
+        {
+          "tipo": "atributo",
+          "atributo": "minecraft:generic.armor",
+          "valor": 2,
+          "operacao": "somar"
+        }
+      ]
+    },
+    {
+      "id": "troll_montanha",
+      "nome": "Troll da Montanha",
+      "pecas": {
+        "cabeca": [
+          "iceandfire:mountain_troll_leather_helmet"
+        ],
+        "peito": [
+          "iceandfire:mountain_troll_leather_chestplate"
+        ],
+        "pernas": [
+          "iceandfire:mountain_troll_leather_leggings"
+        ],
+        "pes": [
+          "iceandfire:mountain_troll_leather_boots"
+        ]
+      },
+      "descricao": [
+        "Imune a empurrão"
+      ],
+      "bonus": [
+        {
+          "tipo": "atributo",
+          "atributo": "minecraft:generic.knockback_resistance",
+          "valor": 1,
+          "operacao": "somar"
+        }
+      ]
+    },
+    {
+      "id": "ovelha",
+      "nome": "Disfarce de Ovelha",
+      "pecas": {
+        "cabeca": [
+          "iceandfire:sheep_helmet"
+        ],
+        "peito": [
+          "iceandfire:sheep_chestplate"
+        ],
+        "pernas": [
+          "iceandfire:sheep_leggings"
+        ],
+        "pes": [
+          "iceandfire:sheep_boots"
+        ]
+      },
+      "descricao": [
+        "Os ciclopes não percebem você"
+      ],
+      "bonus": [
+        {
+          "tipo": "ignorado_por",
+          "entidades": [
+            "iceandfire:cyclops"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "riftsteel",
+      "nome": "Riftsteel",
+      "pecas": {
+        "cabeca": [
+          "fractureatlas:riftsteel_helmet"
+        ],
+        "peito": [
+          "fractureatlas:riftsteel_chestplate"
+        ],
+        "pernas": [
+          "fractureatlas:riftsteel_leggings"
+        ],
+        "pes": [
+          "fractureatlas:riftsteel_boots"
+        ]
+      },
+      "descricao": [
+        "+25% de dano contra monstros de fenda",
+        "-15% de dano de monstros de fenda"
+      ],
+      "bonus": [
+        {
+          "tipo": "dano_extra",
+          "valor": 0.25,
+          "ataque": "qualquer",
+          "alvo": "fenda"
+        },
+        {
+          "tipo": "reduzir_dano",
+          "categoria": "qualquer",
+          "valor": 0.15,
+          "fonte": "fenda"
+        }
+      ]
+    },
+    {
+      "id": "aurelite",
+      "nome": "Aurelite",
+      "pecas": {
+        "cabeca": [
+          "fractureatlas:aurelite_helmet"
+        ],
+        "peito": [
+          "fractureatlas:aurelite_chestplate"
+        ],
+        "pernas": [
+          "fractureatlas:aurelite_leggings"
+        ],
+        "pes": [
+          "fractureatlas:aurelite_boots"
+        ]
+      },
+      "descricao": [
+        "+20% de XP",
+        "Mais saque dos mobs"
+      ],
+      "bonus": [
+        {
+          "tipo": "xp",
+          "valor": 0.2
+        },
+        {
+          "tipo": "saque",
+          "chance": 0.5
+        }
+      ]
+    },
+    {
+      "id": "rubi",
+      "nome": "Rubi",
+      "pecas": {
+        "cabeca": [
+          "fractureatlas:ruby_helmet"
+        ],
+        "peito": [
+          "fractureatlas:ruby_chestplate"
+        ],
+        "pernas": [
+          "fractureatlas:ruby_leggings"
+        ],
+        "pes": [
+          "fractureatlas:ruby_boots"
+        ]
+      },
+      "descricao": [
+        "-20% de dano de fogo",
+        "+10% de dano corpo a corpo"
+      ],
+      "bonus": [
+        {
+          "tipo": "reduzir_dano",
+          "categoria": "fogo",
+          "valor": 0.2
+        },
+        {
+          "tipo": "atributo",
+          "atributo": "minecraft:generic.attack_damage",
+          "valor": 0.1,
+          "operacao": "total"
+        }
+      ]
+    },
+    {
+      "id": "safira",
+      "nome": "Safira",
+      "pecas": {
+        "cabeca": [
+          "fractureatlas:sapphire_helmet"
+        ],
+        "peito": [
+          "fractureatlas:sapphire_chestplate"
+        ],
+        "pernas": [
+          "fractureatlas:sapphire_leggings"
+        ],
+        "pes": [
+          "fractureatlas:sapphire_boots"
+        ]
+      },
+      "descricao": [
+        "Respira debaixo d'água",
+        "+10% de regeneração de mana"
+      ],
+      "bonus": [
+        {
+          "tipo": "efeito_constante",
+          "efeito": "minecraft:water_breathing"
+        },
+        {
+          "tipo": "atributo",
+          "atributo": "irons_spellbooks:mana_regen",
+          "valor": 0.1,
+          "operacao": "base"
+        }
+      ]
+    },
+    {
+      "id": "inferium",
+      "nome": "Inferium",
+      "pecas": {
+        "cabeca": [
+          "mysticalagriculture:inferium_helmet"
+        ],
+        "peito": [
+          "mysticalagriculture:inferium_chestplate"
+        ],
+        "pernas": [
+          "mysticalagriculture:inferium_leggings"
+        ],
+        "pes": [
+          "mysticalagriculture:inferium_boots"
+        ]
+      },
+      "descricao": [
+        "+1 coração"
+      ],
+      "bonus": [
+        {
+          "tipo": "atributo",
+          "atributo": "minecraft:generic.max_health",
+          "valor": 2,
+          "operacao": "somar"
+        }
+      ]
+    },
+    {
+      "id": "prudentium",
+      "nome": "Prudentium",
+      "pecas": {
+        "cabeca": [
+          "mysticalagriculture:prudentium_helmet"
+        ],
+        "peito": [
+          "mysticalagriculture:prudentium_chestplate"
+        ],
+        "pernas": [
+          "mysticalagriculture:prudentium_leggings"
+        ],
+        "pes": [
+          "mysticalagriculture:prudentium_boots"
+        ]
+      },
+      "descricao": [
+        "+1 coração",
+        "+5% de dano"
+      ],
+      "bonus": [
+        {
+          "tipo": "atributo",
+          "atributo": "minecraft:generic.max_health",
+          "valor": 2,
+          "operacao": "somar"
+        },
+        {
+          "tipo": "atributo",
+          "atributo": "minecraft:generic.attack_damage",
+          "valor": 0.05,
+          "operacao": "total"
+        }
+      ]
+    },
+    {
+      "id": "tertium",
+      "nome": "Tertium",
+      "pecas": {
+        "cabeca": [
+          "mysticalagriculture:tertium_helmet"
+        ],
+        "peito": [
+          "mysticalagriculture:tertium_chestplate"
+        ],
+        "pernas": [
+          "mysticalagriculture:tertium_leggings"
+        ],
+        "pes": [
+          "mysticalagriculture:tertium_boots"
+        ]
+      },
+      "descricao": [
+        "+2 corações",
+        "+5% de dano"
+      ],
+      "bonus": [
+        {
+          "tipo": "atributo",
+          "atributo": "minecraft:generic.max_health",
+          "valor": 4,
+          "operacao": "somar"
+        },
+        {
+          "tipo": "atributo",
+          "atributo": "minecraft:generic.attack_damage",
+          "valor": 0.05,
+          "operacao": "total"
+        }
+      ]
+    },
+    {
+      "id": "imperium",
+      "nome": "Imperium",
+      "pecas": {
+        "cabeca": [
+          "mysticalagriculture:imperium_helmet"
+        ],
+        "peito": [
+          "mysticalagriculture:imperium_chestplate"
+        ],
+        "pernas": [
+          "mysticalagriculture:imperium_leggings"
+        ],
+        "pes": [
+          "mysticalagriculture:imperium_boots"
+        ]
+      },
+      "descricao": [
+        "+2 corações",
+        "+10% de dano"
+      ],
+      "bonus": [
+        {
+          "tipo": "atributo",
+          "atributo": "minecraft:generic.max_health",
+          "valor": 4,
+          "operacao": "somar"
+        },
+        {
+          "tipo": "atributo",
+          "atributo": "minecraft:generic.attack_damage",
+          "valor": 0.1,
+          "operacao": "total"
+        }
+      ]
+    },
+    {
+      "id": "supremium",
+      "nome": "Supremium",
+      "pecas": {
+        "cabeca": [
+          "mysticalagriculture:supremium_helmet"
+        ],
+        "peito": [
+          "mysticalagriculture:supremium_chestplate"
+        ],
+        "pernas": [
+          "mysticalagriculture:supremium_leggings"
+        ],
+        "pes": [
+          "mysticalagriculture:supremium_boots"
+        ]
+      },
+      "descricao": [
+        "+3 corações",
+        "+10% de dano"
+      ],
+      "bonus": [
+        {
+          "tipo": "atributo",
+          "atributo": "minecraft:generic.max_health",
+          "valor": 6,
+          "operacao": "somar"
+        },
+        {
+          "tipo": "atributo",
+          "atributo": "minecraft:generic.attack_damage",
+          "valor": 0.1,
+          "operacao": "total"
+        }
+      ]
+    },
+    {
+      "id": "awakened_supremium",
+      "nome": "Supremium Desperto",
+      "pecas": {
+        "cabeca": [
+          "mysticalagriculture:awakened_supremium_helmet"
+        ],
+        "peito": [
+          "mysticalagriculture:awakened_supremium_chestplate"
+        ],
+        "pernas": [
+          "mysticalagriculture:awakened_supremium_leggings"
+        ],
+        "pes": [
+          "mysticalagriculture:awakened_supremium_boots"
+        ]
+      },
+      "descricao": [
+        "+4 corações",
+        "+15% de dano",
+        "Não perde fome"
+      ],
+      "bonus": [
+        {
+          "tipo": "atributo",
+          "atributo": "minecraft:generic.max_health",
+          "valor": 8,
+          "operacao": "somar"
+        },
+        {
+          "tipo": "atributo",
+          "atributo": "minecraft:generic.attack_damage",
+          "valor": 0.15,
+          "operacao": "total"
+        },
+        {
+          "tipo": "sem_fome"
+        }
+      ]
+    },
+    {
+      "id": "metal_sombrio",
+      "nome": "Metal Sombrio",
+      "pecas": {
+        "cabeca": [
+          "born_in_chaos_v1:dark_metal_armor_helmet"
+        ],
+        "peito": [
+          "born_in_chaos_v1:dark_metal_armor_chestplate"
+        ],
+        "pernas": [
+          "born_in_chaos_v1:dark_metal_armor_leggings"
+        ],
+        "pes": [
+          "born_in_chaos_v1:dark_metal_armor_boots"
+        ]
+      },
+      "descricao": [
+        "-15% de dano de monstros à noite"
+      ],
+      "bonus": [
+        {
+          "tipo": "reduzir_dano",
+          "categoria": "qualquer",
+          "valor": 0.15,
+          "fonte": "monstro",
+          "condicao": "noite"
+        }
+      ]
+    },
+    {
+      "id": "manto_do_pesadelo",
+      "nome": "Manto do Pesadelo",
+      "pecas": {
+        "cabeca": [
+          "born_in_chaos_v1:nightmare_mantleofthe_night_helmet"
+        ],
+        "peito": [
+          "born_in_chaos_v1:nightmare_mantleofthe_night_chestplate"
+        ],
+        "pernas": [
+          "born_in_chaos_v1:nightmare_mantleofthe_night_leggings"
+        ],
+        "pes": [
+          "born_in_chaos_v1:nightmare_mantleofthe_night_boots"
+        ]
+      },
+      "descricao": [
+        "À noite: +15% de dano e visão noturna"
+      ],
+      "bonus": [
+        {
+          "tipo": "dano_extra",
+          "valor": 0.15,
+          "ataque": "qualquer",
+          "condicao": "noite"
+        },
+        {
+          "tipo": "efeito_constante",
+          "efeito": "minecraft:night_vision",
+          "condicao": "noite"
+        }
+      ]
+    },
+    {
+      "id": "cavaleiro_bfb",
+      "nome": "Cavaleiro",
+      "pecas": {
+        "cabeca": [
+          "block_factorys_bosses:knight_helmet"
+        ],
+        "peito": [
+          "block_factorys_bosses:knight_chestplate"
+        ],
+        "pernas": [
+          "block_factorys_bosses:knight_leggings"
+        ],
+        "pes": [
+          "block_factorys_bosses:knight_boots"
+        ]
+      },
+      "descricao": [
+        "Com escudo na mão: -15% de dano corpo a corpo recebido"
+      ],
+      "bonus": [
+        {
+          "tipo": "reduzir_dano",
+          "categoria": "corpo_a_corpo",
+          "valor": 0.15,
+          "condicao": "segurando_escudo"
+        }
+      ]
+    },
+    {
+      "id": "papelao",
+      "nome": "Papelão",
+      "pecas": {
+        "cabeca": [
+          "create:cardboard_helmet"
+        ],
+        "peito": [
+          "create:cardboard_chestplate"
+        ],
+        "pernas": [
+          "create:cardboard_leggings"
+        ],
+        "pes": [
+          "create:cardboard_boots"
+        ]
+      },
+      "descricao": [
+        "+15% de velocidade de movimento"
+      ],
+      "bonus": [
+        {
+          "tipo": "atributo",
+          "atributo": "minecraft:generic.movement_speed",
+          "valor": 0.15,
+          "operacao": "base"
+        }
+      ]
+    }
+  ]
+}

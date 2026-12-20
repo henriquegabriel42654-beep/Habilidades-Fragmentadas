@@ -111,7 +111,9 @@ public final class Monoculo {
         // área da mira + tolerância invisível para quase-acertos (cresce um pouco de longe)
         double raio = PontoFraco.raio(chefe, alvo.getBbWidth())
                 + PontoFraco.tolerancia(olho.distanceTo(hit.getLocation()),
-                        arrow.getTags().contains(PontoFraco.TAG_TIRO_PERFEITO));
+                        arrow.getTags().contains(PontoFraco.TAG_TIRO_PERFEITO))
+                + (arrow.getOwner() instanceof LivingEntity dono
+                        ? com.henriquegabriel.habilidades.conjunto.BonusDeConjunto.valor(dono, "tolerancia_ponto_fraco") : 0.0);
         Vec3 ponto = PontoFraco.posicao(alvo.position(), olho, alvo.getBbWidth(), alvo.getBbHeight(),
                 alvo.getId(), level.getGameTime(), trocas, chefe);
         if (PontoFraco.distanciaDaReta(ponto, hit.getLocation(), direcao) > raio) {

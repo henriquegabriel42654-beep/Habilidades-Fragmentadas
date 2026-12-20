@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.0 — bônus de conjunto de armadura
+
+- **Bônus de conjunto:** 89 conjuntos de armadura do pack (Minecraft, Cataclysm, Twilight Forest, Aether, Archers, Archers Expansion, Iron's Spells, Ars Elemental, Crystal Chronicles, Forbidden Arcanus, Ice and Fire, Fracture Atlas, Mystical Agriculture, Born in Chaos, Block Factory's Bosses e Create) dão um bônus passivo próprio quando as 4 peças estão vestidas.
+- **Tipos de bônus:** atributos (vida, velocidade, armadura, dano, mana, poder de magia...), imunidades (fogo, raio, congelamento, queda, sufocar, veneno, lentidão), redução de dano por tipo ou por inimigo, dano extra contra alvos, efeitos ao golpear, roubo de vida, cura, XP, saque, flechas economizadas, tolerância no ponto fraco, furtividade, mobs que te ignoram e sem fome.
+- **Balão das peças:** mostra "Conjunto <nome> (X/4)" e o bônus, em verde quando o conjunto está completo.
+- **Config:** `config/habilidadesfragmentadas/conjuntos.json` (gerado de `conjuntos_padrao.json`; `versao_padrao` atualiza o arquivo e guarda o antigo como `.bak`). Peças de mods que não estão no pack são ignoradas.
+
 ## 0.4.8 — tiro perfeito e mira na superfície
 
 - **Tiro perfeito (barra de carga do ReArm):** a flecha que sai no tempo perfeito ganha +0,2 bloco de tolerância no ponto fraco (fica 0,35 a 0,5 além da borda da mira). O tempo perfeito é o do próprio ReArm (Perfect Shot): é quando ele marca a flecha como crítica.
