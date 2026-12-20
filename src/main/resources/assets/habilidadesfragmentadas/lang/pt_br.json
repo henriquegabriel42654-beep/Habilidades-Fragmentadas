@@ -46,5 +46,18 @@
   "item.habilidadesfragmentadas.monoculo_do_cacador.dica2": "Flechas no ponto fraco causam +75% de dano.",
   "item.habilidadesfragmentadas.monoculo_do_cacador.dica3": "Revela o núcleo instável das fendas.",
   "curios.identifier.monoculo": "Monóculo",
-  "curios.modifiers.monoculo": "Quando equipado:"
+  "curios.modifiers.monoculo": "Quando equipado:",
+  "item.habilidadesfragmentadas.aljava_da_confusao": "Aljava da Confusão",
+  "item.habilidadesfragmentadas.aljava_da_confusao.dica1": "Escolhe qual tipo de flecha sai a cada tiro.",
+  "item.habilidadesfragmentadas.aljava_da_confusao.modo": "Modo: %s",
+  "item.habilidadesfragmentadas.aljava_da_confusao.dica2": "Botão direito ou tecla V: trocar o modo.",
+  "modo.habilidadesfragmentadas.sequencia": "Sequência",
+  "modo.habilidadesfragmentadas.aleatorio": "Aleatório",
+  "modo.habilidadesfragmentadas.baralho": "Baralho",
+  "mensagem.habilidadesfragmentadas.modo_aljava": "Aljava da Confusão: modo %s",
+  "mensagem.habilidadesfragmentadas.sem_aljava": "Equipe a Aljava da Confusão no slot dela para trocar o modo.",
+  "key.habilidadesfragmentadas.modo_aljava": "Trocar modo da Aljava da Confusão",
+  "key.categories.habilidadesfragmentadas": "Habilidades Fragmentadas",
+  "curios.identifier.aljava_confusao": "Aljava da Confusão",
+  "curios.modifiers.aljava_confusao": "Quando equipada:"
 }

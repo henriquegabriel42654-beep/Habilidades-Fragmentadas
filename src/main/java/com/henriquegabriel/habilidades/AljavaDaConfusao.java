@@ -1,0 +1,270 @@
+package com.henriquegabriel.habilidades;
+
+import java.lang.reflect.Method;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Function;
+import java.util.function.Predicate;
+
+import io.netty.buffer.ByteBuf;
+import net.minecraft.ChatFormatting;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ProjectileWeaponItem;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.CustomData;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.level.Level;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
+import net.neoforged.neoforge.event.entity.living.LivingGetProjectileEvent;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import top.theillusivec4.curios.api.CuriosApi;
+import top.theillusivec4.curios.api.SlotResult;
+
+/**
+ * Aljava da Confusão: escolhe qual tipo de flecha sai a cada tiro.
+ * Modos: Sequência, Aleatório e Baralho (sorteia sem repetir até todos os tipos saírem).
+ * Com a aljava do Supplementaries equipada, troca o espaço selecionado dela depois de cada tiro.
+ */
+public final class AljavaDaConfusao {
+    public static final String[] MODOS = {"sequencia", "aleatorio", "baralho"};
+    private static final String CHAVE_MODO = "modo";
+    private static final String DADO_TIROS = "habilidadesfragmentadas.aljava_tiros";
+    private static final String DADO_ULTIMO_TICK = "habilidadesfragmentadas.aljava_tick";
+
+    private AljavaDaConfusao() { }
+
+    /** O item: botão direito com ele na mão também troca o modo. */
+    public static class ItemAljava extends Item {
+        public ItemAljava(Properties properties) {
+            super(properties);
+        }
+
+        @Override
+        public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+            ItemStack stack = player.getItemInHand(hand);
+            if (!level.isClientSide()) trocarModo(stack, player);
+            return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
+        }
+
+        @Override
+        public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+            tooltip.add(Component.translatable("item.habilidadesfragmentadas.aljava_da_confusao.dica1").withStyle(ChatFormatting.GRAY));
+            tooltip.add(Component.translatable("item.habilidadesfragmentadas.aljava_da_confusao.modo",
+                    Component.translatable("modo.habilidadesfragmentadas." + MODOS[modo(stack)]).withStyle(ChatFormatting.GOLD))
+                    .withStyle(ChatFormatting.GRAY));
+            tooltip.add(Component.translatable("item.habilidadesfragmentadas.aljava_da_confusao.dica2").withStyle(ChatFormatting.DARK_GRAY));
+        }
+    }
+
+    /** Pedido do jogo para trocar o modo (tecla). */
+    public record TrocarModoPayload() implements CustomPacketPayload {
+        public static final Type<TrocarModoPayload> TYPE =
+                new Type<>(ResourceLocation.fromNamespaceAndPath(HabilidadesFragmentadas.MODID, "trocar_modo_aljava"));
+        public static final StreamCodec<ByteBuf, TrocarModoPayload> CODEC = StreamCodec.unit(new TrocarModoPayload());
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
+    public static void registrar(IEventBus modBus) {
+        modBus.addListener(RegisterPayloadHandlersEvent.class, event -> event.registrar("1")
+                .optional()
+                .playToServer(TrocarModoPayload.TYPE, TrocarModoPayload.CODEC, (payload, context) ->
+                        context.enqueueWork(() -> {
+                            if (context.player() instanceof ServerPlayer player) {
+                                ItemStack aljava = equipada(player);
+                                if (!aljava.isEmpty()) trocarModo(aljava, player);
+                                else player.displayClientMessage(Component.translatable("mensagem.habilidadesfragmentadas.sem_aljava"), true);
+                            }
+                        })));
+        NeoForge.EVENT_BUS.addListener(LivingGetProjectileEvent.class, AljavaDaConfusao::escolherFlecha);
+        NeoForge.EVENT_BUS.addListener(EntityJoinLevelEvent.class, AljavaDaConfusao::flechaDisparada);
+    }
+
+    // ---------- modo ----------
+
+    public static int modo(ItemStack aljava) {
+        CompoundTag tag = aljava.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
+        int m = tag.getInt(CHAVE_MODO);
+        return m >= 0 && m < MODOS.length ? m : 0;
+    }
+
+    private static void trocarModo(ItemStack aljava, Player player) {
+        int novo = (modo(aljava) + 1) % MODOS.length;
+        CustomData.update(DataComponents.CUSTOM_DATA, aljava, tag -> tag.putInt(CHAVE_MODO, novo));
+        player.getPersistentData().putInt(DADO_TIROS, 0);
+        player.displayClientMessage(Component.translatable("mensagem.habilidadesfragmentadas.modo_aljava",
+                Component.translatable("modo.habilidadesfragmentadas." + MODOS[novo]).withStyle(ChatFormatting.GOLD)), true);
+        player.level().playSound(null, player.getX(), player.getY(), player.getZ(),
+                SoundEvents.ARMOR_EQUIP_LEATHER.value(), SoundSource.PLAYERS, 0.8F, 1.3F);
+    }
+
+    public static ItemStack equipada(LivingEntity entity) {
+        try {
+            return CuriosApi.getCuriosInventory(entity)
+                    .flatMap(inventario -> inventario.findFirstCurio(Registro.ALJAVA.get()))
+                    .map(SlotResult::stack)
+                    .orElse(ItemStack.EMPTY);
+        } catch (Throwable e) {
+            return ItemStack.EMPTY;
+        }
+    }
+
+    // ---------- escolha do tipo ----------
+
+    /** Qual posição (0..n-1) sai no tiro número {@code tiros}. */
+    static int escolher(int modo, long tiros, int n, long semente) {
+        if (n <= 1) return 0;
+        switch (modo) {
+            case 1: { // aleatório
+                return (int) Math.floorMod(misturar(semente ^ (tiros * 0x9E3779B97F4A7C15L)), (long) n);
+            }
+            case 2: { // baralho: uma ordem embaralhada por rodada, sem repetir dentro da rodada
+                long rodada = Math.floorDiv(tiros, (long) n);
+                int posicao = (int) Math.floorMod(tiros, (long) n);
+                int[] ordem = new int[n];
+                for (int i = 0; i < n; i++) ordem[i] = i;
+                long r = misturar(semente ^ (rodada * 0xC2B2AE3D27D4EB4FL));
+                for (int i = n - 1; i > 0; i--) {
+                    r = misturar(r + i);
+                    int j = (int) Math.floorMod(r, (long) (i + 1));
+                    int t = ordem[i]; ordem[i] = ordem[j]; ordem[j] = t;
+                }
+                return ordem[posicao];
+            }
+            default: // sequência
+                return (int) Math.floorMod(tiros, (long) n);
+        }
+    }
+
+    /** Sem a aljava do Supplementaries: escolhe a flecha no inventário. */
+    private static void escolherFlecha(LivingGetProjectileEvent event) {
+        if (!(event.getEntity() instanceof Player player) || player.level().isClientSide()) return;
+        ItemStack arma = event.getProjectileWeaponItemStack();
+        if (!(arma.getItem() instanceof ProjectileWeaponItem weapon)) return;
+        ItemStack aljava = equipada(player);
+        if (aljava.isEmpty() || SupplementariesAljava.ativa(player)) return;
+
+        Predicate<ItemStack> aceita = weapon.getAllSupportedProjectiles(arma);
+        List<ItemStack> tipos = new ArrayList<>();      // primeira pilha de cada tipo, na ordem do inventário
+        List<ItemStack> candidatos = new ArrayList<>();
+        candidatos.add(player.getOffhandItem());
+        for (int i = 0; i < player.getInventory().getContainerSize(); i++) candidatos.add(player.getInventory().getItem(i));
+        for (ItemStack stack : candidatos) {
+            if (stack.isEmpty() || !aceita.test(stack)) continue;
+            boolean novo = true;
+            for (ItemStack t : tipos) {
+                if (ItemStack.isSameItemSameComponents(t, stack)) { novo = false; break; }
+            }
+            if (novo) tipos.add(stack);
+        }
+        if (tipos.size() <= 1) return;
+
+        long tiros = player.getPersistentData().getLong(DADO_TIROS);
+        int i = escolher(modo(aljava), tiros, tipos.size(), player.getUUID().getLeastSignificantBits());
+        event.setProjectileItemStack(tipos.get(i));
+    }
+
+    /** Depois de cada disparo, avança para a próxima escolha. */
+    private static void flechaDisparada(EntityJoinLevelEvent event) {
+        if (event.getLevel().isClientSide() || event.loadedFromDisk()) return;
+        if (!(event.getEntity() instanceof AbstractArrow arrow) || !(arrow.getOwner() instanceof Player player)) return;
+        ItemStack aljava = equipada(player);
+        if (aljava.isEmpty()) return;
+
+        // tiro múltiplo (besta com Multishot) conta como um só
+        CompoundTag dados = player.getPersistentData();
+        long agora = player.level().getGameTime();
+        if (dados.getLong(DADO_ULTIMO_TICK) == agora && dados.contains(DADO_ULTIMO_TICK)) return;
+        dados.putLong(DADO_ULTIMO_TICK, agora);
+
+        long tiros = dados.getLong(DADO_TIROS) + 1;
+        dados.putLong(DADO_TIROS, tiros);
+
+        if (SupplementariesAljava.ativa(player)) {
+            SupplementariesAljava.selecionarProxima(player, modo(aljava), tiros, player.getUUID().getLeastSignificantBits());
+        }
+    }
+
+    static long misturar(long x) {
+        x ^= (x >>> 33);
+        x *= 0xff51afd7ed558ccdL;
+        x ^= (x >>> 33);
+        x *= 0xc4ceb9fe1a85ec53L;
+        x ^= (x >>> 33);
+        return x;
+    }
+
+    /** Compatibilidade com a aljava do Supplementaries, por reflexão (o Supplementaries é opcional). */
+    static final class SupplementariesAljava {
+        private static boolean procurou;
+        private static Method achar;
+        private static Method modificar;
+
+        private static boolean carregar() {
+            if (!procurou) {
+                procurou = true;
+                try {
+                    Class<?> quiver = Class.forName("net.mehvahdjukaar.supplementaries.common.items.QuiverItem");
+                    achar = quiver.getMethod("findActiveQuiver", LivingEntity.class);
+                    modificar = quiver.getMethod("modifyActiveQuiver", LivingEntity.class, Function.class);
+                } catch (Throwable e) {
+                    achar = null;
+                    modificar = null;
+                }
+            }
+            return achar != null && modificar != null;
+        }
+
+        static boolean ativa(LivingEntity entity) {
+            if (!carregar()) return false;
+            try {
+                Object stack = achar.invoke(null, entity);
+                return stack instanceof ItemStack s && !s.isEmpty();
+            } catch (Throwable e) {
+                return false;
+            }
+        }
+
+        static void selecionarProxima(LivingEntity entity, int modo, long tiros, long semente) {
+            if (!carregar()) return;
+            Function<Object, Boolean> mudar = mut -> {
+                try {
+                    @SuppressWarnings("unchecked")
+                    List<ItemStack> stacks = (List<ItemStack>) mut.getClass().getMethod("getStacks").invoke(mut);
+                    List<Integer> cheios = new ArrayList<>();
+                    for (int i = 0; i < stacks.size(); i++) if (!stacks.get(i).isEmpty()) cheios.add(i);
+                    if (cheios.size() <= 1) return false;
+                    int escolhido = cheios.get(escolher(modo, tiros, cheios.size(), semente));
+                    Method setSel = mut.getClass().getMethod("setSelectedSlot", int.class);
+                    return (Boolean) setSel.invoke(mut, escolhido);
+                } catch (Throwable e) {
+                    return false;
+                }
+            };
+            try {
+                modificar.invoke(null, entity, mudar);
+            } catch (Throwable e) {
+                HabilidadesFragmentadas.LOGGER.debug("[Habilidades Fragmentadas] Falha ao mexer na aljava do Supplementaries: {}", e.toString());
+            }
+        }
+    }
+}

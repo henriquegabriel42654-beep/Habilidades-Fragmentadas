@@ -24,8 +24,10 @@ public class HabilidadesFragmentadas {
     public HabilidadesFragmentadas(IEventBus modBus, ModContainer container) {
         Registro.registrar(modBus);
         Monoculo.registrar(modBus);
+        AljavaDaConfusao.registrar(modBus);
         if (net.neoforged.fml.loading.FMLEnvironment.dist.isClient()) {
             com.henriquegabriel.habilidades.client.MiraDoMonoculo.registrar();
+            com.henriquegabriel.habilidades.client.TeclaDaAljava.registrar(modBus);
         }
 
         // O Spell Engine monta as habilidades das armas no inicio do servidor.

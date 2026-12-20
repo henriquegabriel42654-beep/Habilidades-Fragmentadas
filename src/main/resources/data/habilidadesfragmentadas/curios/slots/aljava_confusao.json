@@ -1,0 +1,9 @@
+{
+  "size": 1,
+  "order": 206,
+  "icon": "habilidadesfragmentadas:slot/aljava_confusao",
+  "validators": [
+    "curios:tag"
+  ],
+  "add_cosmetic": false
+}

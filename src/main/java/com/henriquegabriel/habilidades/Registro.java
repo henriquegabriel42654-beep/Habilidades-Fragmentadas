@@ -29,12 +29,19 @@ public final class Registro {
                 }
             });
 
+    /** Aljava da Confusão: vai no slot próprio "aljava_confusao" do Curios. */
+    public static final DeferredItem<Item> ALJAVA = ITEMS.register("aljava_da_confusao",
+            () -> new AljavaDaConfusao.ItemAljava(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
+
     private Registro() { }
 
     public static void registrar(IEventBus modBus) {
         ITEMS.register(modBus);
         modBus.addListener(BuildCreativeModeTabContentsEvent.class, event -> {
-            if (event.getTabKey() == CreativeModeTabs.COMBAT) event.accept(MONOCULO.get());
+            if (event.getTabKey() == CreativeModeTabs.COMBAT) {
+                event.accept(MONOCULO.get());
+                event.accept(ALJAVA.get());
+            }
         });
     }
 }

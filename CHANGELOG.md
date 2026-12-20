@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.4.0 — Aljava da Confusão
+
+- Novo item: **Aljava da Confusão**, com **slot próprio no Curios** ("Aljava da Confusão").
+- Equipada, ela escolhe qual **tipo de flecha** sai a cada tiro de arco ou besta (normal, espectral, com poção, flechas de outros mods), entre as que você carrega. A flecha escolhida é a que é gasta.
+- 3 modos:
+  - **Sequência:** os tipos saem na ordem do inventário.
+  - **Aleatório:** cada tiro sorteia um tipo (pode repetir).
+  - **Baralho:** sorteia sem repetir até todos os tipos terem saído uma vez.
+- Trocar o modo: tecla **V** (muda em Controles → Habilidades Fragmentadas) ou botão direito com a aljava na mão. O modo aparece na dica do item.
+- **Compatível com a aljava do Supplementaries:** se ela estiver equipada, a Aljava da Confusão escolhe o espaço selecionado dela depois de cada tiro, seguindo o modo. Sem ela, usa as flechas do inventário.
+- Receita: 3 couros em cima; flecha espectral, Núcleo de Fenda e flecha com efeito no meio; 3 couros embaixo.
+
 ## 0.3.6 — Forjonauta Férreo frágil
 
 - **Forjonauta Férreo** (Mowzie's Mobs), o boss que só leva dano pelas costas e só quando está vulnerável: com o Monóculo do Caçador, cada **3 acertos no ponto fraco** deixam ele **frágil por 6 segundos**. Nesse tempo ele fica bem lento e pode ser ferido pelas costas, igual quando o machado dele fica preso no chão.

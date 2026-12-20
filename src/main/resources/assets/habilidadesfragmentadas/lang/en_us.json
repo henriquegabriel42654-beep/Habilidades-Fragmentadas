@@ -46,5 +46,18 @@
   "item.habilidadesfragmentadas.monoculo_do_cacador.dica2": "Arrows that hit the weak point deal +75% damage.",
   "item.habilidadesfragmentadas.monoculo_do_cacador.dica3": "Reveals the unstable core of rifts.",
   "curios.identifier.monoculo": "Monocle",
-  "curios.modifiers.monoculo": "When equipped:"
+  "curios.modifiers.monoculo": "When equipped:",
+  "item.habilidadesfragmentadas.aljava_da_confusao": "Quiver of Confusion",
+  "item.habilidadesfragmentadas.aljava_da_confusao.dica1": "Chooses which arrow type is fired on each shot.",
+  "item.habilidadesfragmentadas.aljava_da_confusao.modo": "Mode: %s",
+  "item.habilidadesfragmentadas.aljava_da_confusao.dica2": "Right-click or V key: change mode.",
+  "modo.habilidadesfragmentadas.sequencia": "Sequence",
+  "modo.habilidadesfragmentadas.aleatorio": "Random",
+  "modo.habilidadesfragmentadas.baralho": "Deck",
+  "mensagem.habilidadesfragmentadas.modo_aljava": "Quiver of Confusion: %s mode",
+  "mensagem.habilidadesfragmentadas.sem_aljava": "Equip the Quiver of Confusion in its slot to change the mode.",
+  "key.habilidadesfragmentadas.modo_aljava": "Change Quiver of Confusion mode",
+  "key.categories.habilidadesfragmentadas": "Habilidades Fragmentadas",
+  "curios.identifier.aljava_confusao": "Quiver of Confusion",
+  "curios.modifiers.aljava_confusao": "When equipped:"
 }

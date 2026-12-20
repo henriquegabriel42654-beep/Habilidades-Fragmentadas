@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "LLL",
+    "SNT",
+    "LLL"
+  ],
+  "key": {
+    "L": {
+      "item": "minecraft:leather"
+    },
+    "S": {
+      "item": "minecraft:spectral_arrow"
+    },
+    "T": {
+      "item": "minecraft:tipped_arrow"
+    },
+    "N": {
+      "tag": "habilidadesfragmentadas:nucleos_de_fenda"
+    }
+  },
+  "result": {
+    "id": "habilidadesfragmentadas:aljava_da_confusao",
+    "count": 1
+  }
+}
