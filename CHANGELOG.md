@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.3 — mira das fendas
+
+- Trocada a textura da mira do núcleo instável das fendas pela arte nova (Mira-boss.png).
+
 ## 0.3.3 — mira dos bosses
 
 - Os **bosses** agora mostram uma mira própria no ponto fraco (Mira-boss.png, roxa). Os monstros comuns continuam com a mira vermelha, e o núcleo das fendas com a mira dele.
