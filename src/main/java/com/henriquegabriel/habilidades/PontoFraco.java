@@ -1,5 +1,7 @@
 package com.henriquegabriel.habilidades;
 
+import net.minecraft.util.Mth;
+
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -56,7 +58,8 @@ public final class PontoFraco {
 
     /** Raio do acerto em blocos (bosses: menor, mas cresce com o tamanho do bicho). */
     public static double raio(boolean chefe, float largura) {
-        return Math.max(0.6, largura * (chefe ? 0.2 : 0.25));
+        // pequeno e com teto: a mira desenhada tem exatamente este raio
+        return Mth.clamp(largura * (chefe ? 0.12 : 0.18), 0.22, 0.38);
     }
 
     /**

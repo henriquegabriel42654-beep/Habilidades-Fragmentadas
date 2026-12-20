@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.6 — mira do tamanho exato do acerto
+
+- **Mira do ponto fraco menor e exata:** a borda da mira agora é exatamente a área em que o acerto conta (antes a área era maior que o desenho). Ela também não pulsa mais de tamanho.
+- **Teto de tamanho:** a área vai de 0,22 a 0,38 bloco de raio, conforme a largura do mob (antes chegava a 0,6+ e ficava enorme nos mobs grandes).
+
 ## 0.4.5 — ponto fraco do Forjonauta só racha a armadura
 
 - **Forjonauta Férreo:** a flecha no ponto fraco não causa dano (desfeito o dano da 0.4.4). Ela some no ponto em vez de bater e voltar, e conta para o 3/3. O aviso na tela mostra "PONTO FRACO! ARMADURA RACHANDO" no lugar de "+75%". Para causar dano, continua sendo pelas costas quando ele fica frágil.

@@ -76,7 +76,7 @@ public final class MiraDoMonoculo {
 
             if (PontoFraco.ehFenda(entity)) {
                 Vec3 nucleo = PontoFraco.nucleoDaFenda(entity.getPosition(parcial), entity.getId(), tempo);
-                quad(pose, buffers, MIRA_NUCLEO, nucleo, cam, camera, 0.45F, tempo, 255);
+                quad(pose, buffers, MIRA_NUCLEO, nucleo, cam, camera, 0.45F, tempo, 255, true);
                 continue;
             }
             if (!PontoFraco.temPontoFraco(entity) || !player.hasLineOfSight(entity)) continue;
@@ -86,8 +86,9 @@ public final class MiraDoMonoculo {
             int trocas = PontoFraco.TROCAS_CLIENTE.getOrDefault(alvo.getId(), 0);
             Vec3 ponto = PontoFraco.posicao(alvo.getPosition(parcial), olho, alvo.getBbWidth(), alvo.getBbHeight(),
                     alvo.getId(), tempo, trocas, chefe);
-            float tamanho = (float) PontoFraco.raio(chefe, alvo.getBbWidth()) * 0.8F;
-            quad(pose, buffers, MIRA, ponto, cam, camera, tamanho, tempo, 230);
+            // a borda do desenho (14 de 16 pixels) fica exatamente no raio em que o acerto conta
+            float tamanho = (float) PontoFraco.raio(chefe, alvo.getBbWidth()) / 0.875F;
+            quad(pose, buffers, MIRA, ponto, cam, camera, tamanho, tempo, 230, false);
         }
         buffers.endBatch(RenderType.textSeeThrough(MIRA));
         buffers.endBatch(RenderType.textSeeThrough(MIRA_NUCLEO));
@@ -95,11 +96,11 @@ public final class MiraDoMonoculo {
 
     /** Um quadrado virado para a câmera, visto por cima dos blocos e do monstro. */
     private static void quad(PoseStack pose, MultiBufferSource buffers, ResourceLocation textura, Vec3 onde, Vec3 cam,
-                             Camera camera, float metade, double tempo, int alfa) {
+                             Camera camera, float metade, double tempo, int alfa, boolean pulsar) {
         pose.pushPose();
         pose.translate(onde.x - cam.x, onde.y - cam.y, onde.z - cam.z);
         pose.mulPose(camera.rotation());
-        float pulso = 1.0F + 0.12F * Mth.sin((float) (tempo * 0.35));
+        float pulso = pulsar ? 1.0F + 0.12F * Mth.sin((float) (tempo * 0.35)) : 1.0F;
         pose.scale(metade * pulso, metade * pulso, metade * pulso);
         Matrix4f m = pose.last().pose();
         VertexConsumer vc = buffers.getBuffer(RenderType.textSeeThrough(textura));
