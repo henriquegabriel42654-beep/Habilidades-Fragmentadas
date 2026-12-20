@@ -54,32 +54,34 @@ public final class PontoFraco {
 
     /** Raio do acerto em blocos (bosses: menor, mas cresce com o tamanho do bicho). */
     public static double raio(boolean chefe, float largura) {
-        return Math.max(chefe ? 0.35 : 0.45, largura * (chefe ? 0.15 : 0.2));
+        return Math.max(chefe ? 0.45 : 0.55, largura * (chefe ? 0.18 : 0.25));
     }
 
     /**
-     * Posição do ponto fraco.
+     * Posição do ponto fraco: sempre na face do monstro virada para quem está olhando
+     * (o atirador). Assim a mira nunca fica "atrás" do bicho.
      *
-     * @param pos      pés do monstro
-     * @param rotCorpo rotação do corpo (yBodyRot), em graus
-     * @param tempo    tempo do mundo em ticks (com fração no jogo)
-     * @param trocas   quantas vezes o ponto já foi acertado
+     * @param pos    pés do monstro
+     * @param olho   posição dos olhos de quem atira / de quem vê a mira
+     * @param tempo  tempo do mundo em ticks (com fração no jogo)
+     * @param trocas quantas vezes o ponto já foi acertado
      */
-    public static Vec3 posicao(Vec3 pos, float rotCorpo, float largura, float altura, int id, double tempo,
+    public static Vec3 posicao(Vec3 pos, Vec3 olho, float largura, float altura, int id, double tempo,
                                int trocas, boolean chefe) {
         long epoca = (long) Math.floor(tempo / periodo(chefe)) + trocas;
         long semente = misturar(id * 0x9E3779B97F4A7C15L + epoca * 0xC2B2AE3D27D4EB4FL);
         int zona = (int) Math.floorMod(semente, 3L);              // 0 cabeça, 1 peito, 2 pernas
         double alturaRel = zona == 0 ? 0.86 : zona == 1 ? 0.6 : 0.28;
-        double lado = ((Math.floorMod(semente >> 8, 1000L)) / 1000.0 - 0.5) * 0.5 * largura;
+        double lado = ((Math.floorMod(semente >> 8, 1000L)) / 1000.0 - 0.5) * 0.4 * largura;
 
-        double rad = Math.toRadians(rotCorpo);
-        double frenteX = -Math.sin(rad), frenteZ = Math.cos(rad);
-        double direitaX = -frenteZ, direitaZ = frenteX;
+        double dx = olho.x - pos.x, dz = olho.z - pos.z;
+        double comprimento = Math.sqrt(dx * dx + dz * dz);
+        if (comprimento < 1.0E-4) { dx = 0; dz = 1; } else { dx /= comprimento; dz /= comprimento; }
+        double direitaX = -dz, direitaZ = dx;
         double meio = largura * 0.5;
-        return new Vec3(pos.x + frenteX * meio + direitaX * lado,
+        return new Vec3(pos.x + dx * meio + direitaX * lado,
                 pos.y + altura * alturaRel,
-                pos.z + frenteZ * meio + direitaZ * lado);
+                pos.z + dz * meio + direitaZ * lado);
     }
 
     /**

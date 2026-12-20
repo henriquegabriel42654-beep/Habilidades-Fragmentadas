@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.2 — mira no lado certo
+
+- **Ponto fraco sempre do lado de quem atira:** a mira agora fica na face do monstro virada para você, e não mais na frente do corpo dele. Antes, quando o monstro estava de costas, a mira aparecia "por cima" do corpo, mas o ponto de verdade ficava do outro lado.
+- **Mais fácil de acertar:** área de acerto da mira um pouco maior (monstros 0,55 bloco; bosses 0,45).
+- **Forjonauta Férreo:** com a mira certa, os acertos passam a contar. A cada 3 acertos ele fica frágil por 6 s, e mesmo assim só leva dano de quem estiver **atrás** dele (regra do próprio mod do Forjonauta).
+- **Aljava da Confusão:** agora também funciona com a aljava do **Archery Revamped** (ela escolhia a flecha antes de qualquer outro mod). E ficou registrado no log do jogo (`latest.log`, linhas "[Aljava da Confusao]") o que a aljava faz nos primeiros tiros, para achar o problema com a aljava do Archers.
+
 ## 0.4.1 — aljava do Archers e acerto mais visível
 
 - **Aljava da Confusão** agora também funciona com as aljavas do **Archers** (ex.: Aljava de Batalha, no slot "Aljava"), e com qualquer outra aljava que use o sistema do Spell Engine. As flechas guardadas nela entram na escolha (ordem: mão secundária, aljava, inventário), e a flecha escolhida sai de dentro da aljava.

@@ -98,11 +98,12 @@ public final class Monoculo {
         LivingEntity alvo = (LivingEntity) entityHit.getEntity();
         boolean chefe = PontoFraco.chefe(alvo);
         int trocas = alvo.getPersistentData().getInt(PontoFraco.DADO_TROCAS);
-        Vec3 ponto = PontoFraco.posicao(alvo.position(), alvo.yBodyRot, alvo.getBbWidth(), alvo.getBbHeight(),
-                alvo.getId(), level.getGameTime(), trocas, chefe);
-
         Vec3 direcao = arrow.getDeltaMovement();
         if (direcao.lengthSqr() < 1.0E-6) return;
+        Vec3 olho = arrow.getOwner() != null ? arrow.getOwner().getEyePosition()
+                : hit.getLocation().subtract(direcao.normalize().scale(10));
+        Vec3 ponto = PontoFraco.posicao(alvo.position(), olho, alvo.getBbWidth(), alvo.getBbHeight(),
+                alvo.getId(), level.getGameTime(), trocas, chefe);
         double distancia = PontoFraco.distanciaDaReta(ponto, hit.getLocation(), direcao);
         if (distancia > PontoFraco.raio(chefe, alvo.getBbWidth())) return;
 

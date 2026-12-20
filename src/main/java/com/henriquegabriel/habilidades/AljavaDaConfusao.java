@@ -167,7 +167,8 @@ public final class AljavaDaConfusao {
         List<ItemStack> tipos = new ArrayList<>();      // primeira pilha de cada tipo, na ordem do inventário
         List<ItemStack> candidatos = new ArrayList<>();
         candidatos.add(player.getOffhandItem());
-        candidatos.addAll(AljavasDoSpellEngine.flechas(player));   // aljavas do Archers e outras do Spell Engine
+        List<ItemStack> daAljava = AljavasDoSpellEngine.flechas(player);   // aljavas do Archers e outras do Spell Engine
+        candidatos.addAll(daAljava);
         for (int i = 0; i < player.getInventory().getContainerSize(); i++) candidatos.add(player.getInventory().getItem(i));
         for (ItemStack stack : candidatos) {
             if (stack.isEmpty() || !aceita.test(stack)) continue;
@@ -177,11 +178,16 @@ public final class AljavaDaConfusao {
             }
             if (novo) tipos.add(stack);
         }
-        if (tipos.size() <= 1) return;
-
         long tiros = player.getPersistentData().getLong(DADO_TIROS);
+        if (tipos.size() <= 1) {
+            diagnostico("escolha: so {} tipo(s) de flecha (aljava do Spell Engine: {} pilhas) - nada a trocar",
+                    tipos.size(), daAljava.size());
+            return;
+        }
         int i = escolher(modo(aljava), tiros, tipos.size(), player.getUUID().getLeastSignificantBits());
         event.setProjectileItemStack(tipos.get(i));
+        diagnostico("escolha: {} tipos (aljava do Spell Engine: {} pilhas), modo {}, tiro {}, saiu {}",
+                tipos.size(), daAljava.size(), MODOS[modo(aljava)], tiros, tipos.get(i).getHoverName().getString());
     }
 
     /** Depois de cada disparo, avança para a próxima escolha. */
@@ -200,8 +206,84 @@ public final class AljavaDaConfusao {
         long tiros = dados.getLong(DADO_TIROS) + 1;
         dados.putLong(DADO_TIROS, tiros);
 
+        long semente = player.getUUID().getLeastSignificantBits();
         if (SupplementariesAljava.ativa(player)) {
-            SupplementariesAljava.selecionarProxima(player, modo(aljava), tiros, player.getUUID().getLeastSignificantBits());
+            SupplementariesAljava.selecionarProxima(player, modo(aljava), tiros, semente);
+            diagnostico("disparo {}: aljava do Supplementaries ajustada", tiros);
+        } else if (ArcheryRevampedAljava.ativa(player)) {
+            ArcheryRevampedAljava.selecionarProxima(player, modo(aljava), tiros, semente);
+            diagnostico("disparo {}: aljava do Archery Revamped ajustada", tiros);
+        } else {
+            diagnostico("disparo {} contado ({})", tiros, arrow.getName().getString());
+        }
+    }
+
+    private static int diagnosticos;
+
+    /** Registros no log para conferir a aljava (só os primeiros, para não lotar o arquivo). */
+    private static void diagnostico(String mensagem, Object... args) {
+        if (diagnosticos >= 40) return;
+        diagnosticos++;
+        HabilidadesFragmentadas.LOGGER.info("[Aljava da Confusao] " + mensagem, args);
+    }
+
+    /**
+     * Aljava do Archery Revamped: ela escolhe a flecha antes de qualquer outro mod (pula o evento normal),
+     * então trocamos o espaço selecionado dela depois de cada tiro.
+     */
+    static final class ArcheryRevampedAljava {
+        private static boolean procurou;
+        private static Method ativa;
+        private static Method conteudo;
+        private static Method selecionar;
+        private static Method ehFlecha;
+
+        private static boolean carregar() {
+            if (!procurou) {
+                procurou = true;
+                try {
+                    Class<?> qm = Class.forName("me.lemonboi439.archeryRevamped.quiver.QuiverManager");
+                    ativa = qm.getMethod("getActiveQuiver", Player.class);
+                    conteudo = qm.getMethod("getContents", ItemStack.class);
+                    selecionar = qm.getMethod("setSelectedSlot", ItemStack.class, int.class);
+                    ehFlecha = qm.getMethod("isArrow", ItemStack.class);
+                } catch (Throwable e) {
+                    ativa = null;
+                }
+            }
+            return ativa != null;
+        }
+
+        private static ItemStack aljava(Player player) {
+            if (!carregar()) return ItemStack.EMPTY;
+            try {
+                Object r = ativa.invoke(null, player);
+                return r instanceof ItemStack s ? s : ItemStack.EMPTY;
+            } catch (Throwable e) {
+                return ItemStack.EMPTY;
+            }
+        }
+
+        static boolean ativa(Player player) {
+            return !aljava(player).isEmpty();
+        }
+
+        @SuppressWarnings("unchecked")
+        static void selecionarProxima(Player player, int modo, long tiros, long semente) {
+            ItemStack q = aljava(player);
+            if (q.isEmpty()) return;
+            try {
+                List<ItemStack> itens = (List<ItemStack>) conteudo.invoke(null, q);
+                List<Integer> cheios = new ArrayList<>();
+                for (int i = 0; i < itens.size(); i++) {
+                    ItemStack it = itens.get(i);
+                    if (!it.isEmpty() && (Boolean) ehFlecha.invoke(null, it)) cheios.add(i);
+                }
+                if (cheios.size() <= 1) return;
+                selecionar.invoke(null, q, cheios.get(escolher(modo, tiros, cheios.size(), semente)));
+            } catch (Throwable e) {
+                HabilidadesFragmentadas.LOGGER.debug("[Habilidades Fragmentadas] Falha na aljava do Archery Revamped: {}", e.toString());
+            }
         }
     }
 

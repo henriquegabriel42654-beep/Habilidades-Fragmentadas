@@ -69,6 +69,7 @@ public final class MiraDoMonoculo {
         PoseStack pose = event.getPoseStack();
         MultiBufferSource.BufferSource buffers = mc.renderBuffers().bufferSource();
         double alcance2 = PontoFraco.ALCANCE * PontoFraco.ALCANCE;
+        Vec3 olho = player.getEyePosition(parcial);
 
         for (Entity entity : mc.level.entitiesForRendering()) {
             if (entity == player || entity.distanceToSqr(player) > alcance2) continue;
@@ -83,8 +84,7 @@ public final class MiraDoMonoculo {
             LivingEntity alvo = (LivingEntity) entity;
             boolean chefe = PontoFraco.chefe(alvo);
             int trocas = PontoFraco.TROCAS_CLIENTE.getOrDefault(alvo.getId(), 0);
-            float rot = Mth.rotLerp(parcial, alvo.yBodyRotO, alvo.yBodyRot);
-            Vec3 ponto = PontoFraco.posicao(alvo.getPosition(parcial), rot, alvo.getBbWidth(), alvo.getBbHeight(),
+            Vec3 ponto = PontoFraco.posicao(alvo.getPosition(parcial), olho, alvo.getBbWidth(), alvo.getBbHeight(),
                     alvo.getId(), tempo, trocas, chefe);
             float tamanho = (float) PontoFraco.raio(chefe, alvo.getBbWidth()) * 0.8F;
             quad(pose, buffers, MIRA, ponto, cam, camera, tamanho, tempo, 230);
