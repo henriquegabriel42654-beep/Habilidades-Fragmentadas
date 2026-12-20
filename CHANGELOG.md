@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.2 — textura do monóculo
+
+- Trocada a textura do item Monóculo do Caçador pela arte nova (Monóculo.png). O ícone do slot vazio no Curios continua o mesmo.
+
 ## 0.3.1 — mira nova
 
 - Trocada a textura da mira do ponto fraco (Monóculo do Caçador) pela arte nova (Mira-habilidade.png). A mira roxa do núcleo das fendas continua igual.
