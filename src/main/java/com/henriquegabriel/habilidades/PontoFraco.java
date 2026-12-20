@@ -57,6 +57,11 @@ public final class PontoFraco {
     }
 
     /** Raio do acerto em blocos (bosses: menor, mas cresce com o tamanho do bicho). */
+    /** Margem invisível além da borda da mira: 0,15 bloco até 12 blocos de distância, +0,01 por bloco depois, até 0,3. */
+    public static double tolerancia(double distancia) {
+        return Math.min(0.3, 0.15 + Math.max(0.0, distancia - 12.0) * 0.01);
+    }
+
     public static double raio(boolean chefe, float largura) {
         // pequeno e com teto: a mira desenhada tem exatamente este raio
         return Mth.clamp(largura * (chefe ? 0.12 : 0.18), 0.22, 0.38);

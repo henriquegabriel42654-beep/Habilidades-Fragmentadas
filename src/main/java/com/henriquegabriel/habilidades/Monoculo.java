@@ -106,7 +106,9 @@ public final class Monoculo {
         if (direcao.lengthSqr() < 1.0E-6) return;
         Vec3 olho = arrow.getOwner() != null ? arrow.getOwner().getEyePosition()
                 : hit.getLocation().subtract(direcao.normalize().scale(10));
-        double raio = PontoFraco.raio(chefe, alvo.getBbWidth());
+        // área da mira + tolerância invisível para quase-acertos (cresce um pouco de longe)
+        double raio = PontoFraco.raio(chefe, alvo.getBbWidth())
+                + PontoFraco.tolerancia(olho.distanceTo(hit.getLocation()));
         Vec3 ponto = PontoFraco.posicao(alvo.position(), olho, alvo.getBbWidth(), alvo.getBbHeight(),
                 alvo.getId(), level.getGameTime(), trocas, chefe);
         if (PontoFraco.distanciaDaReta(ponto, hit.getLocation(), direcao) > raio) {

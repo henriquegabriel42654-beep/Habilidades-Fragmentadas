@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.7 — tolerância para quase-acertos
+
+- **Ponto fraco:** um acerto um pouco fora da borda da mira também conta. A margem é invisível: 0,15 bloco até 12 blocos de distância, crescendo 0,01 por bloco depois disso, até 0,3. A mira na tela continua do mesmo tamanho.
+
 ## 0.4.6 — mira do tamanho exato do acerto
 
 - **Mira do ponto fraco menor e exata:** a borda da mira agora é exatamente a área em que o acerto conta (antes a área era maior que o desenho). Ela também não pulsa mais de tamanho.
