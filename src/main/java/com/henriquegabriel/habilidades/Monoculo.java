@@ -54,6 +54,7 @@ public final class Monoculo {
         NeoForge.EVENT_BUS.addListener(EntityJoinLevelEvent.class, Monoculo::flechaNova);
         NeoForge.EVENT_BUS.addListener(ProjectileImpactEvent.class, Monoculo::impacto);
         NeoForge.EVENT_BUS.addListener(PlayerEvent.StartTracking.class, Monoculo::comecouAVer);
+        ForjonautaFragil.registrar();
     }
 
     public static boolean usando(LivingEntity entity) {
@@ -98,6 +99,11 @@ public final class Monoculo {
         level.playSound(null, ponto.x, ponto.y, ponto.z, SoundEvents.PLAYER_ATTACK_CRIT, SoundSource.PLAYERS, 1.0F, 1.2F);
         if (arrow.getOwner() instanceof ServerPlayer dono) {
             dono.playNotifySound(SoundEvents.ARROW_HIT_PLAYER, SoundSource.PLAYERS, 0.6F, 1.6F);
+        }
+
+        // Forjonauta Férreo: a cada 3 acertos fica vulnerável pelas costas
+        if (ForjonautaFragil.ehForjonauta(alvo)) {
+            ForjonautaFragil.acertou(level, alvo, arrow.getOwner());
         }
 
         // O ponto muda de lugar

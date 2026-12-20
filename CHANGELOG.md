@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.6 — Forjonauta Férreo frágil
+
+- **Forjonauta Férreo** (Mowzie's Mobs), o boss que só leva dano pelas costas e só quando está vulnerável: com o Monóculo do Caçador, cada **3 acertos no ponto fraco** deixam ele **frágil por 6 segundos**. Nesse tempo ele fica bem lento e pode ser ferido pelas costas, igual quando o machado dele fica preso no chão.
+- Uma mensagem mostra o progresso ("Armadura do Forjonauta rachando: 2/3") e avisa quando ele fica frágil (som de escudo quebrando e partículas).
+- As flechas no ponto fraco contam mesmo sem causar dano, porque fora do modo frágil ele não leva dano.
+
 ## 0.3.5 — bosses com a mira normal
 
 - Os bosses voltaram a usar a mesma mira vermelha dos monstros comuns (desfeita a mira própria dos bosses da 0.3.3). A mira roxa nova fica só no núcleo das fendas.
