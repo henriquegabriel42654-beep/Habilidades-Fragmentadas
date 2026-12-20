@@ -3,6 +3,13 @@ package com.henriquegabriel.habilidades;
 import java.lang.reflect.Field;
 
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.util.Mth;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageType;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -35,6 +42,26 @@ public final class ForjonautaFragil {
     private static boolean procurouCampo;
 
     private ForjonautaFragil() { }
+
+    /** Dano do ponto fraco: sem atacante na fonte, então a armadura do Forjonauta não rebate. */
+    public static final ResourceKey<DamageType> DANO_PONTO_FRACO = ResourceKey.create(Registries.DAMAGE_TYPE,
+            ResourceLocation.fromNamespaceAndPath(HabilidadesFragmentadas.MODID, "ponto_fraco"));
+
+    /**
+     * A flecha que acerta o ponto fraco do Forjonauta sempre causa dano (com o bônus de +75%),
+     * em vez de bater na armadura e voltar. Retorna true se o dano entrou.
+     */
+    public static boolean danoNoPontoFraco(ServerLevel level, LivingEntity forjonauta, AbstractArrow flecha) {
+        float dano = (float) Mth.clamp(flecha.getDeltaMovement().length() * flecha.getBaseDamage(), 0.0, 1000.0);
+        if (flecha.isCritArrow()) dano *= 1.25F;
+        dano = Mth.ceil(dano);
+        if (dano <= 0) return false;
+        if (flecha.getOwner() instanceof Player dono) forjonauta.setLastHurtByPlayer(dono); // conta o abate e o XP
+        DamageSource fonte = new DamageSource(level.registryAccess()
+                .registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DANO_PONTO_FRACO));
+        forjonauta.invulnerableTime = 0;
+        return forjonauta.hurt(fonte, dano);
+    }
 
     public static void registrar() {
         NeoForge.EVENT_BUS.addListener(EntityTickEvent.Post.class, ForjonautaFragil::tick);

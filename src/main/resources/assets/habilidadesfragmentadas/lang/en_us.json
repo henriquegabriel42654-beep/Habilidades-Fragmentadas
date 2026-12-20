@@ -60,5 +60,6 @@
   "key.categories.habilidadesfragmentadas": "Habilidades Fragmentadas",
   "curios.identifier.aljava_confusao": "Quiver of Confusion",
   "curios.modifiers.aljava_confusao": "When equipped:",
-  "mensagem.habilidadesfragmentadas.ponto_fraco": "WEAK POINT! +75%"
+  "mensagem.habilidadesfragmentadas.ponto_fraco": "WEAK POINT! +75%",
+  "death.attack.habilidadesfragmentadas.ponto_fraco": "%1$s was shot in the weak spot"
 }

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.4 — flecha no ponto fraco do Forjonauta conta
+
+- **Forjonauta Férreo:** a flecha que acerta o ponto fraco não bate mais na armadura e volta. Ela entra, causa o dano (com o +75%) e conta para o 3/3. Flechas fora do ponto fraco continuam rebatendo, como no Mowzie's Mobs. O abate e o XP continuam sendo do jogador.
+
 ## 0.4.3 — flechas com efeito de volta e boss mais justo
 
 - **Flechas espectrais e com efeito voltaram a funcionar:** o Archery Revamped troca toda flecha disparada pela flecha própria dele, que não aplicava o brilho da espectral nem a poção das flechas com efeito (em qualquer arco do pack). Agora, quando essa flecha causa dano, o efeito do item original é aplicado (brilho por 10 s; poção com a duração dividida por 8, igual ao Minecraft).

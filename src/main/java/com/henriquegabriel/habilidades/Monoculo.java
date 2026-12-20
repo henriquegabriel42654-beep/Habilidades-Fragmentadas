@@ -129,6 +129,11 @@ public final class Monoculo {
         // Forjonauta Férreo: a cada 3 acertos fica vulnerável pelas costas
         if (ForjonautaFragil.ehForjonauta(alvo)) {
             ForjonautaFragil.acertou(level, alvo, arrow.getOwner());
+            // a flecha entra no ponto fraco em vez de bater na armadura e voltar
+            if (ForjonautaFragil.danoNoPontoFraco(level, alvo, arrow)) {
+                event.setCanceled(true);
+                arrow.discard();
+            }
         }
 
         // O ponto muda de lugar
